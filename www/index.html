@@ -41,8 +41,8 @@ textarea{width:100%;min-height:60px;border-radius:12px;border:1px solid var(--li
 .topbar{background:var(--teal);color:#fff;position:sticky;top:0;z-index:12;padding:calc(10px + var(--st)) max(4vw,12px) 10px}
 .barin{display:flex;justify-content:space-between;align-items:center}.topbar h1{font-size:22px;margin:0}
 .gear{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1f;font-size:20px;cursor:pointer}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:14;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--sb);box-shadow:0 -4px 16px #0000001a}
-.nav button{background:none;border:0;color:var(--mut);font:inherit;font-size:12px;font-weight:700;padding:8px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px;cursor:pointer}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:14;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--sb);box-shadow:0 -4px 16px #0000001a}
+.nav button{background:none;border:0;color:var(--mut);font:inherit;font-size:11px;font-weight:700;padding:8px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px;cursor:pointer}
 .nav button span{font-size:22px;filter:grayscale(1);opacity:.6;transition:transform .15s}.nav button.on{color:light-dark(#0f3f3b,#7fd8c0)}.nav button.on span{filter:none;opacity:1;transform:scale(1.15)}
 #sosBtn{position:fixed;right:14px;bottom:calc(76px + var(--sb));z-index:15;min-height:54px;padding:0 20px;border-radius:27px;border:0;background:var(--acc);color:#1a0d08;font-weight:800;font-size:17px;box-shadow:0 6px 20px #0006;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:calc(146px + var(--sb));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;font-weight:600;z-index:40;text-align:center}
@@ -60,6 +60,12 @@ textarea{width:100%;min-height:60px;border-radius:12px;border:1px solid var(--li
 .kp{display:grid;grid-template-columns:repeat(3,72px);gap:14px;justify-content:center}.kp button{height:72px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font:700 26px Fredoka,sans-serif;cursor:pointer}.kp button:active{background:#ffffff44}
 .lnk{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;padding:12px;opacity:.85}
 .swr{display:flex;gap:12px;align-items:center;padding:8px 0}.swr input{width:24px;height:24px;accent-color:var(--teal)}
+.les{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;color:var(--ink);font:inherit;cursor:pointer}
+.les .ln{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 16px Fredoka,sans-serif;background:var(--bg);border:2px solid var(--line)}
+.les.open .ln{background:var(--acc);border-color:var(--acc);color:#1a0d08}.les.done .ln{background:var(--mint);border-color:var(--mint);color:#0e3a36}
+.les.locked,.les.tomorrow{opacity:.55}.les b{display:block}.les small{color:var(--mut);font-size:13px}
+.lsn{max-height:92vh;overflow:auto}.lsn p{margin:0 0 10px}.trap{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}.trap summary{font-weight:700}.trap p{margin:8px 0 0;color:var(--good);font-weight:600}
+.lesc{background:linear-gradient(135deg,#e3f1ff,#e8f6f1);color:#0e2a3a;border:0}.lesc .mut{color:#3a5560}
 </style>
 </head>
 <body>
@@ -128,6 +134,8 @@ textarea{width:100%;min-height:60px;border-radius:12px;border:1px solid var(--li
   <div class="row" style="margin-top:12px"><button class="btn pri" id="qDone">Kész</button><button class="btn" id="qUndo">Visszavonás</button></div></div>
   <div class="row" style="margin-top:14px;justify-content:space-between"><div class="mrow" id="moods" aria-label="Hogy vagy ma?"></div><button class="btn sm" id="qNote">📝 Jegyzet</button></div>
 </section>
+<section class="card lesc" id="maLesson" hidden><b style="display:block;margin-bottom:2px">🧭 <span id="maLessonT"></span></b><span class="mut" id="maLessonS"></span><div style="margin-top:10px"><button class="btn sm pri" id="maLessonBtn">Megnyitom</button></div></section>
+<section class="card tip" id="quitCard" hidden><b id="quitT"></b><span class="mut" id="quitS"></span><div style="margin-top:8px"><button class="btn sm" id="quitGo">Program</button></div></section>
 <section class="card tip" id="riskTip" hidden><b>💡 Pötty tippje</b><span id="riskTxt"></span></section>
 <section class="card quest">
   <h2>Mai küldetés <small>+10 XP</small></h2>
@@ -246,6 +254,16 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 </section>
 </div></main></div>
 
+<!-- ===================== PROGRAM ===================== -->
+<div class="tab" data-tab="prog" hidden><main class="band"><div class="wrap">
+<section class="card"><h2>14 napos program</h2>
+  <p class="mut">A kannabiszhasználat csökkentésében a legtöbb bizonyíték a kognitív viselkedésterápia (CBT) és a motivációs megközelítés (MET) együttes alkalmazására van, jutalmazással kiegészítve. Ez a program ezek elemeiből és a visszaesés-megelőzés eszközeiből épül fel: naponta egy rövid, kb. 5 perces lecke.</p>
+  <div class="gbar"><i id="progFill"></i></div><b id="progTxt"></b></section>
+<section class="card" style="padding:6px 16px"><div id="lessons"></div></section>
+<section class="card"><h2>A saját eszköztáram</h2><div id="kit"></div></section>
+<p class="mut" style="text-align:center">A program önsegítő eszköz, nem helyettesíti a terápiát. Ha egyedül nem megy, kérj segítséget a Sóvárgás fül alján.</p>
+</div></main></div>
+
 <!-- ===================== STATISZTIKA ===================== -->
 <style>
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmp div{background:var(--bg);border-radius:14px;padding:12px}
@@ -318,7 +336,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <section class="card">
   <h2>Pötty kedve</h2>
   <p id="kedvBig" style="font-size:28px;margin:0 0 6px"></p>
-  <p class="mut" style="margin:0">A kedve az elmúlt 3 napodtól függ: a tiszta napok és a kereten belüli napok emelik, és az is, ha ma megetetted. Jutalomfalatot (🍓) minden tiszta nap, legyőzött sóvárgás és teljesített küldetés után kapsz.</p>
+  <p class="mut" style="margin:0">A kedve az elmúlt 3 napodtól függ: a tiszta napok és a kereten belüli napok emelik, és az is, ha ma megetetted. Jutalomfalatot (🍓) minden tiszta nap, legyőzött sóvárgás, teljesített küldetés és program-lecke után kapsz.</p>
 </section>
 <section class="card">
   <h2>Ajándékdobozok</h2>
@@ -337,7 +355,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 </section>
 <section class="card">
   <h2>Hogyan kapsz XP-t?</h2>
-  <p>Tiszta nap: 20 XP, és a sorozat minden napja +2 bónuszt ad (legfeljebb +20). Kereten belüli nap: 8 XP. A keret feletti, de őszintén beírt nap: 3 XP. Legyőzött sóvárgás: 15 XP. Küldetés: 10 XP. Hangulat: 3 XP.</p>
+  <p>Tiszta nap: 20 XP, és a sorozat minden napja +2 bónuszt ad (legfeljebb +20). Kereten belüli nap: 8 XP. A keret feletti, de őszintén beírt nap: 3 XP. Legyőzött sóvárgás: 15 XP. Küldetés: 10 XP. Program-lecke: 10 XP. Hangulat: 3 XP.</p>
   <p class="mut">Szintek: Tojás → Pötyi-bébi (60) → Kis Pötty (160) → Pötty (320) → Szárnyas Pötty (560) → Pötty király (900) → Legendás Pötty (1400).</p>
 </section>
 </div></main></div>
@@ -357,6 +375,9 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
   <input type="number" id="cost" min="0" step="0.5" inputmode="decimal">
   <p class="mut" id="goalTxt"></p>
   <button class="btn pri" id="saveSet">Mentés</button>
+  <div id="taperBox" style="margin-top:16px"><label class="swr"><input type="checkbox" id="taperOn"><span><b>Fokozatos csökkentés</b><br><span class="mut">A heti keret hétről hétre csökken a kiindulástól a célig. A hirtelen leállásnál sokaknak könnyebb.</span></span></label>
+    <label class="l" for="taperW">Hány hét alatt?</label><select id="taperW"><option value="4">4 hét</option><option value="6">6 hét</option><option value="8">8 hét</option><option value="12">12 hét</option></select></div>
+  <div id="quitBox" style="margin-top:16px"><label class="l" for="quitDate">Kilépési nap</label><input type="date" id="quitDate" class="pin"><p class="mut">Egy előre kijelölt nap segít felkészülni. Pötty visszaszámol.</p></div>
 </section>
 <section class="card">
   <h2>Emlékeztetők</h2>
@@ -400,8 +421,9 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <nav class="nav" id="nav">
   <button data-go="ma" class="on"><span>🏠</span>Ma</button>
   <button data-go="naplo"><span>📅</span>Napló</button>
+  <button data-go="prog"><span>🧭</span>Program</button>
   <button data-go="sovargas"><span>🫧</span>Sóvárgás</button>
-  <button data-go="stat"><span>📊</span>Statisztika</button>
+  <button data-go="stat"><span>📊</span>Adatok</button>
   <button data-go="potty"><span>🐣</span>Pötty</button>
 </nav>
 <button id="sosBtn">🛟 SOS</button>
@@ -419,11 +441,13 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
   <textarea id="note" placeholder="Hogy ment a nap? Mi segített?"></textarea>
   <div class="row" style="margin-top:14px"><button class="btn pri" id="saveDay">Mentés</button><button class="btn" id="delDay">Törlés</button><button class="btn" id="shClose">Mégse</button></div>
 </div></div>
+<div id="lesson" class="ov sheet" hidden><div class="lsn"><span class="mut" id="lsTag"></span><h2 id="lsT" style="margin-top:4px"></h2><div id="lsBody"></div><div id="lsEx"></div>
+  <div class="row" style="margin-top:16px"><button class="btn pri" id="lsDone">Kész ✓</button><button class="btn" id="lsClose">Bezár</button></div></div></div>
 <div id="sos" class="ov" hidden><div><h2>Lélegezz velem</h2><p class="mut" style="margin:0">4 mp be, 4 mp tartsd, 6 mp ki.</p>
   <div class="breath"><div class="bcirc" id="bc"></div><b class="btxt" id="bt">Be</b></div>
-  <p id="sosIdea" class="plan"></p>
+  <p id="sosIdea" class="plan" style="white-space:pre-line"></p>
   <div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri" id="sosGame">Hullámlovaglás</button><button class="btn" id="sosClose">Jobban vagyok</button></div></div></div>
-<div id="lvUp" class="ov" hidden><div><div id="lvPet" style="width:180px;height:180px;margin:0 auto"></div><h2>Pötty kifejlődött!</h2><p id="lvTxt"></p><button class="btn pri" id="lvOk">Juhú!</button></div></div>
+<div id="lvUp" class="ov" hidden><div><div id="lvPet" style="width:180px;height:180px;margin:0 auto"></div><h2 id="lvH">Pötty kifejlődött!</h2><p id="lvTxt"></p><button class="btn pri" id="lvOk">Juhú!</button></div></div>
 <div id="onb" class="ov onb" hidden><div>
   <div data-s="0"><div class="petm" id="onbPet"></div><h2>Szia! Pötty vagyok.</h2><p>Segítek kevesebbet szívni vagy teljesen leszokni, ítélkezés nélkül. Minden tiszta nappal együtt nőünk.</p><p class="mut">Az adataid csak ezen a telefonon maradnak.</p><button class="btn pri" data-next>Kezdjük!</button></div>
   <div data-s="1" hidden><h2>Mi a célod?</h2><div class="big2"><button class="btn" data-og="reduce">Kevesebbet<br><small>90%-kal</small></button><button class="btn" data-og="quit">Teljesen<br><small>leszokni</small></button></div>
@@ -456,7 +480,8 @@ const DEF={settings:{goal:'reduce',baseline:14,cost:5},log:{},crav:{won:0,lost:0
 let S;
 try{S=JSON.parse(localStorage.getItem('tn-state')||'null')||DEF}catch(e){S=DEF}
 function norm(){S.settings=S.settings||DEF.settings;S.log=S.log||{};S.crav=S.crav||{won:0,lost:0};S.quests=S.quests||{};S.pops=S.pops||0;S.plans=S.plans||{};S.skin=S.skin||0;S.mood=S.mood||{};S.acc=S.acc||[];S.opened=S.opened||0;if(S.wear===undefined)S.wear=null;S.goalName=S.goalName||'';S.goalAmt=S.goalAmt||0;
-  S.rem=S.rem||{morning:{on:true,t:'08:00'},danger:{on:true,t:'18:00'},evening:{on:true,t:'21:00'}};S.fed=S.fed||0;S.fedDay=S.fedDay||'';S.urges=S.urges||[];S.mem=S.mem||0}
+  S.rem=S.rem||{morning:{on:true,t:'08:00'},danger:{on:true,t:'18:00'},evening:{on:true,t:'21:00'}};S.fed=S.fed||0;S.fedDay=S.fedDay||'';S.urges=S.urges||[];S.mem=S.mem||0;
+  S.prog=S.prog||{done:{}};S.prog.done=S.prog.done||{};S.reasons=S.reasons||[];S.balance=S.balance||[];S.topTrig=S.topTrig||[];S.env=S.env||{};S.sleep=S.sleep||{};S.thoughts=S.thoughts||[];S.support=S.support||{};S.rewards=S.rewards||{};S.rewardSeen=S.rewardSeen||{};S.lapsePlan=S.lapsePlan||'';S.evening=S.evening||[];S.future=S.future||'';S.taper=S.taper||{on:false,weeks:6,start:''};S.quitDate=S.quitDate||''}
 norm();
 const TRIG=['Unalom','Stressz','Elalvás','Társaság','Esti rutin','Fáradtság','Rossz kedv','Egyéb'];
 const IDEAS=['Menj ki 10 percre sétálni, akár a ház körül.','Igyál meg egy nagy pohár hideg vizet, lassan.','Csinálj 20 guggolást vagy fekvőtámaszt.','Nyiss meg egy 3D-modellt, és dolgozz rajta 10 percet.','Zuhanyozz le, váltakozva meleg és hűvös vízzel.','Írj valakinek, akivel rég beszéltél.','Tegyél be egy pörgős számot, és mozogj rá.','Rágj egy erős mentolos rágót, vagy egyél valami ropogósat.','Írd le, mi váltotta ki most a sóvárgást.','Rakj rendet egyetlen fiókban vagy az asztalodon.'];
@@ -479,7 +504,7 @@ const ago=i=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.
 const today=dk(ago(0));
 const qIndex=k=>[...k].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)%QUESTS.length;
 const target=()=>S.settings.goal==='quit'?0:Math.max(1,Math.round(S.settings.baseline*0.1));
-const dayLim=()=>S.settings.goal==='quit'?0:Math.max(1,Math.ceil(target()/7));
+const dayLim=()=>{if(S.settings.goal==='quit')return 0;const a=taperAllow();return Math.max(1,Math.ceil((a!=null?a:target())/7))};
 const HP=()=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Haptics;
 const vib=ms=>{try{const H=HP();if(H){const d=Array.isArray(ms)?ms.reduce((a,b)=>a+b,0):ms;if(d<=20)H.impact({style:'LIGHT'}).catch(()=>{});else H.vibrate({duration:Math.min(d,400)}).catch(()=>{})}else if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}};
 function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,2800)}
@@ -492,12 +517,12 @@ function calc(){
     if(e.n===0){run=(prev&&nextK(prev)===k&&S.log[prev].n===0)?run+1:1;clean++;xp+=20+Math.min(20,(run-1)*2)}
     else{run=0;xp+=e.n<=dayLim()?8:3}
     best=Math.max(best,run);prev=k}
-  xp+=S.crav.won*15+S.crav.lost*2+Object.keys(S.quests).length*10+Object.keys(S.mood).length*3;
+  xp+=S.crav.won*15+S.crav.lost*2+Object.keys(S.quests).length*10+Object.keys(S.mood).length*3+Object.keys(S.prog.done).length*10;
   let st=0;LV.forEach((v,i)=>{if(xp>=v)st=i});
   let i=S.log[today]?0:1,cur=0;while(S.log[dk(ago(i))]&&S.log[dk(ago(i))].n===0){cur++;i++}
   return{xp,st,best,clean,cur,keys}}
 function kedv(){let s=0;for(let j=0;j<3;j++){const e=S.log[dk(ago(j))];if(!e)continue;s+=e.n===0?2:e.n<=dayLim()?1:.5}if(S.fedDay===today)s+=1;return Math.max(1,Math.min(5,Math.round(s)))}
-const treats=C=>Math.max(0,C.clean+S.crav.won+Object.keys(S.quests).length-S.fed);
+const treats=C=>Math.max(0,C.clean+S.crav.won+Object.keys(S.quests).length+Object.keys(S.prog.done).length-S.fed);
 const hour=()=>new Date().getHours();
 const skyOf=h=>h>=22||h<5?'night':h<8?'dawn':h<17?'day':'eve';
 
@@ -532,7 +557,9 @@ function petMood(C){const e=S.log[today],h=hour();
   return!e?'curious':e.n===0?'happy':'calm'}
 function renderPet(C,speak){const m=petMood(C);$('pet').innerHTML=svg(C.st,m==='egg'?'curious':m);$('pet').classList.toggle('sleep',m==='sleep');
   const sky=skyOf(hour());$('hero').className='band hero sky-'+sky;
-  if(speak!==false)$('say').textContent=m==='curious'&&hour()>=5&&hour()<11?pick(SAY.morning):pick(SAY[m])}
+  if(speak!==false){let t=m==='curious'&&hour()>=5&&hour()<11?pick(SAY.morning):pick(SAY[m]);
+    if((m==='curious'||m==='calm')&&S.reasons.length&&Math.random()<.4)t='Ne feledd, miért csinálod: '+pick(S.reasons);
+    else if(m==='happy'&&S.future&&Math.random()<.2)t='Üzenet a múltbeli önmagadtól: „'+S.future+'”';$('say').textContent=t}}
 function hearts(n){return '❤️'.repeat(n)+'🤍'.repeat(5-n)}
 function jump(){const p=$('pet');p.classList.remove('jump');void p.offsetWidth;p.classList.add('jump')}
 function heartsFx(){for(let i=0;i<5;i++){const h=document.createElement('span');h.className='heart';h.textContent=['💚','💛','🧡'][i%3];h.style.setProperty('--x',(Math.random()*120-60)+'px');h.style.animationDelay=(i*80)+'ms';$('pet').appendChild(h);setTimeout(()=>h.remove(),1600)}}
@@ -577,17 +604,17 @@ $('testRem').onclick=async()=>{const L=await ensurePerm();if(!L)return;
   await L.schedule({notifications:[{id:999,title:'Pötty 💚',body:'Szia! Így fognak kinézni az emlékeztetők.',schedule:{at:new Date(Date.now()+4000),allowWhileIdle:true}}]});toast('4 másodperc múlva jön a próbaértesítés')};
 function save(msg,party){const before=calc().st;persist();render();if(msg)toast(msg);if(party)confetti();
   const after=calc().st;if(after>before)levelUp(after)}
-function levelUp(st){$('lvPet').innerHTML=svg(st,'happy');$('lvTxt').textContent='Új szint: '+NAMES[st]+'. Ezt te érted el.';$('lvUp').hidden=false;confetti();vib([40,60,40]);
+function levelUp(st){$('lvPet').innerHTML=svg(st,'happy');$('lvH').textContent='Pötty kifejlődött!';$('lvTxt').textContent='Új szint: '+NAMES[st]+'. Ezt te érted el.';$('lvUp').hidden=false;confetti();vib([40,60,40]);
   try{localStorage.setItem('tn-seen',st)}catch(e){}}
 $('lvOk').onclick=()=>{$('lvUp').hidden=true};
 
 /* ---------- navigáció ---------- */
-const TITLES={ma:'Tisztább napok',naplo:'Napló',sovargas:'Sóvárgás',stat:'Statisztika',potty:'Pötty',beall:'Beállítások'};let cur='ma';
+const TITLES={ma:'Tisztább napok',naplo:'Napló',prog:'Program',sovargas:'Sóvárgás',stat:'Adatok és minták',potty:'Pötty',beall:'Beállítások'};let cur='ma';
 function go(t){cur=t;document.querySelectorAll('.tab').forEach(x=>x.hidden=x.dataset.tab!==t);document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===t));
   $('barT').textContent=TITLES[t];$('gearBtn').textContent=t==='beall'?'✕':'⚙️';window.scrollTo(0,0);if(t!=='sovargas')stopBreath()}
 $('nav').onclick=ev=>{const b=ev.target.closest('button');if(b)go(b.dataset.go)};
 $('gearBtn').onclick=()=>go(cur==='beall'?'ma':'beall');
-if(AP)try{AP.addListener('backButton',()=>{if(!$('lock').hidden||!$('onb').hidden){if(!$('lock').hidden&&lockMode==='unlock')AP.exitApp();return}if(!$('sheet').hidden){$('sheet').hidden=true;return}if(!$('sos').hidden){sosClose();return}if(!$('lvUp').hidden){$('lvUp').hidden=true;return}if(cur!=='ma')go('ma');else AP.exitApp()})}catch(e){}
+if(AP)try{AP.addListener('backButton',()=>{if(!$('lock').hidden||!$('onb').hidden){if(!$('lock').hidden&&lockMode==='unlock')AP.exitApp();return}if(!$('lesson').hidden){$('lesson').hidden=true;return}if(!$('sheet').hidden){$('sheet').hidden=true;return}if(!$('sos').hidden){sosClose();return}if(!$('lvUp').hidden){$('lvUp').hidden=true;return}if(cur!=='ma')go('ma');else AP.exitApp()})}catch(e){}
 try{const SB=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.SystemBars;if(SB)SB.setStyle({style:'DARK',bar:'StatusBar'}).catch(()=>{})}catch(e){}
 
 /* ---------- Ma: gyors beírás ---------- */
@@ -596,7 +623,8 @@ function paintQuick(e){const n=e?e.n:0;
   $('qInfo').textContent=!e?'Ma még nincs bejegyzés. Egy koppintás elég.':n===0?'Ma tiszta nap van beírva. 🌱':`Ma eddig: ${n} alkalom.`+(S.settings.goal==='reduce'?` Napi keret: ${dayLim()}.`:'');
   $('qClean').disabled=!!(e&&e.n>0);
   const tr=e?e.trig||[]:[];document.querySelectorAll('#qChips .chip').forEach(c=>c.classList.toggle('on',tr.includes(c.dataset.q)))}
-$('q1').onclick=()=>{const e=S.log[today]||{n:0,trig:[],note:''};e.n=Math.min(30,e.n+1);e.times=[...(e.times||[]),Date.now()];S.log[today]=e;$('qTrig').hidden=false;$('qPlan').hidden=true;save('+1 beírva. Az őszinteség is XP-t ér.');vib(20)};
+$('q1').onclick=()=>{const pre=calc(),lapse=!S.log[today]&&pre.cur>=2;const e=S.log[today]||{n:0,trig:[],note:''};e.n=Math.min(30,e.n+1);e.times=[...(e.times||[]),Date.now()];S.log[today]=e;$('qTrig').hidden=false;$('qPlan').hidden=true;save(lapse?'Beírva. Köszönöm, hogy őszinte vagy.':'+1 beírva. Az őszinteség is XP-t ér.');vib(20);
+  if(lapse){$('qPlan').hidden=false;$('qPlan').textContent=`💚 Megcsúszás, nem visszaesés. ${pre.cur} tiszta napod van mögötted, ez nem veszett el. `+(S.lapsePlan?'A terved: '+S.lapsePlan:'A Program 12. leckéje segít tervet írni az ilyen pillanatokra.')}};
 $('qChips').onclick=ev=>{const t=ev.target.dataset&&ev.target.dataset.q;const e=S.log[today];if(!t||!e)return;const tr=e.trig||[];e.trig=tr.includes(t)?tr.filter(x=>x!==t):[...tr,t];persist();render(false);
   const p=S.plans[t];if(p&&e.trig.includes(t)){$('qPlan').hidden=false;$('qPlan').textContent='🛟 Legközelebb próbáld a B-tervedet: '+p}};
 $('qDone').onclick=()=>{$('qTrig').hidden=true;toast('Elmentve. Holnap új nap!')};
@@ -694,7 +722,7 @@ function gPaint(){if(gi>=GROUND.length){$('gNum').textContent='✓';$('gTxt').te
 $('gNext').onclick=()=>{gi++;vib(15);gPaint()};$('gRe').onclick=gReset;
 /* ötletek */
 let ii=Math.floor(Math.random()*IDEAS.length);
-const showIdea=()=>{const pool=[...Object.values(S.plans).map(p=>'A te B-terved: '+p),...IDEAS.map(x=>'Ötlet: '+x)];$('idea').textContent=pool[ii%pool.length]};
+const showIdea=()=>{const pool=[...Object.values(S.plans).map(p=>'A te B-terved: '+p),...S.evening.map(p=>'Az esti programod: '+p),...IDEAS.map(x=>'Ötlet: '+x)];$('idea').textContent=pool[ii%pool.length]};
 $('nextIdea').onclick=()=>{ii++;showIdea()};
 /* B-tervek */
 $('plans').innerHTML=TRIG.filter(t=>t!=='Egyéb').map((t,i)=>`<label class="l" for="pl${i}">${t}</label><input class="pin" id="pl${i}" data-p="${t}" placeholder="${PH[t]||''}">`).join('');
@@ -754,7 +782,7 @@ $('accs').onclick=ev=>{const b=ev.target.closest('.ac');if(!b||b.disabled)return
 
 /* ---------- SOS ---------- */
 function sosClose(){clearTimeout(sosT);sosT=null;$('bc').style.transition='none';$('bc').style.transform='scale(.45)';$('sos').hidden=true}
-$('sosBtn').onclick=()=>{const pl=Object.values(S.plans);$('sosIdea').textContent=pl.length?'🛟 A B-terved: '+pick(pl):'💡 '+pick(IDEAS);$('sos').hidden=false;sosT=1;sosT=breathStep('bc','bt',PATS[0],0)};
+$('sosBtn').onclick=()=>{const pl=Object.values(S.plans);$('sosIdea').textContent=(S.reasons.length?'💚 Ne feledd: '+pick(S.reasons)+'\n':'')+(pl.length?'🛟 A B-terved: '+pick(pl):'💡 '+pick(IDEAS));$('sos').hidden=false;sosT=1;sosT=breathStep('bc','bt',PATS[0],0)};
 $('sosClose').onclick=()=>{sosClose();toast('Szép munka. Ha kibírtad, nyomd meg az „Elmúlt” gombot a Sóvárgás fülön.')};
 $('sosGame').onclick=()=>{sosClose();go('sovargas');document.querySelector('#tools [data-tool=bub]').click();startT()};
 
@@ -811,6 +839,111 @@ $('onbRem').onclick=async()=>{if(await ensurePerm()){persist();await scheduleAll
 $('onbGo').onclick=()=>{S.discreet=$('onbDisc').checked;S.onb=1;$('onb').hidden=true;save('Indulunk! 🌱',true);paintPriv()};
 $('onbAgain').onclick=()=>{$('onbBase').value=S.settings.baseline;$('onbCost').value=S.settings.cost;onbGoal=S.settings.goal;showOnb(0)};
 
+/* ---------- 14 napos program ---------- */
+const inp=(ph,cls='lx')=>ph.map((p,i)=>`<input class="pin ${cls}" data-i="${i}" placeholder="${p}" style="margin-bottom:8px">`).join('');
+const chk=items=>items.map((t,i)=>`<label class="swr"><input type="checkbox" class="lc" data-i="${i}"><span>${t}</span></label>`).join('');
+const allLx=()=>[...document.querySelectorAll('#lsEx .lx')];
+const allLc=()=>[...document.querySelectorAll('#lsEx .lc')];
+const ENVL=['A készletet kidobtam, elajándékoztam, vagy nehezen elérhető helyre tettem','Az eszközöket (papír, grinder, öngyújtó) eltettem vagy kidobtam','Az eladó számát töröltem vagy némítottam','Átrendeztem azt a helyet, ahol szívni szoktam','Ha veszek, csak kis mennyiséget veszek'];
+const SLEEPL=['Minden nap nagyjából ugyanakkor kelek','Lefekvés előtt 1 órával már nincs képernyő','Délután 2 után nem iszom kávét','Napközben legalább 20 percet mozgok','Ha 20 perc alatt nem alszom el, felkelek, és olvasok egy kicsit'];
+const HALT=[['Éhes','Egyél valami táplálót, ne csak nassolj.'],['Dühös vagy feszült','Mozogj 10 percet, vagy írd le, mi bánt.'],['Magányos','Írj vagy telefonálj valakinek, akit szeretsz.'],['Fáradt','Pihenj, feküdj le korábban. A fáradtság felnagyítja a sóvárgást.']];
+const TRAPS=[['„Csak egyet, nem számít.”','Minden alkalom erősíti a szokást. Egy kihagyott alkalom is számít, csak a másik irányba.'],['„Megérdemlem, nehéz napom volt.”','Tényleg megérdemelsz valamit: pihenést, egy jó vacsorát, egy filmet. A fű csak elhalasztja a fáradtságot.'],['„Nélküle nem tudok aludni.”','Az első 1–2 hétben nehezebb, utána az alvás javul. Ez átmeneti.'],['„Ma már úgyis elrontottam.”','Egy megcsúszás nem nullázza le a fejlődést. Mindig a következő döntés számít.'],['„Majd holnaptól.”','A holnap ugyanilyen lesz. A mai este a gyakorlópálya.']];
+const LESSONS=[
+{t:'Miért csinálod?',tag:'Motiváció (MET)',b:'<p>A kutatások szerint az egyik leghatékonyabb módszer a motiváció megerősítése, főleg a kognitív viselkedésterápiával együtt. Az első lépés tisztázni, miért akarsz változtatni.</p><p>Írd le a saját szavaiddal. Ezek lesznek a horgonyaid a nehéz pillanatokban, és Pötty is emlékeztetni fog rájuk.</p>',
+ ex:()=>inp(['1. ok, pl. több pénz marad','2. ok, pl. jobban alszom','3. ok, pl. tisztább fejjel dolgozom','4. ok (nem kötelező)','5. ok (nem kötelező)']),
+ init:()=>allLx().forEach(x=>x.value=S.reasons[+x.dataset.i]||''),
+ save:()=>{const r=allLx().map(x=>x.value.trim()).filter(Boolean);if(!r.length)return'Írj legalább egy okot.';S.reasons=r;return true}},
+{t:'A döntési mérleg',tag:'Motiváció (MET)',b:'<p>Mindkét oldalnak van haszna és ára, és ez teljesen normális. A mérleg segít őszintén ránézni a helyzetre, ítélkezés nélkül.</p>',
+ ex:()=>['Mit ad most nekem a fű?','Mibe kerül? (pénz, idő, egészség, kapcsolatok)','Mit nyernék, ha kevesebbet szívnék?','Mi lenne nehéz a változásban?'].map((q,i)=>`<label class="l">${q}</label><textarea class="lx" data-i="${i}"></textarea>`).join(''),
+ init:()=>allLx().forEach(x=>x.value=(S.balance[+x.dataset.i])||''),
+ save:()=>{const v=allLx().map(x=>x.value.trim());if(v.filter(Boolean).length<2)return'Tölts ki legalább két kérdést.';S.balance=v;return true}},
+{t:'A kiváltó okok térképe',tag:'Kognitív viselkedésterápia',b:'<p>A CBT egyik alapja, hogy feltérképezed: mikor, hol, kivel és milyen érzésben jön a késztetés. Ezek a magas kockázatú helyzeteid.</p><p>Jelöld be azokat, amelyek rád a leginkább jellemzők.</p>',
+ ex:()=>`<div class="chips">${TRIG.filter(t=>t!=='Egyéb').map(t=>`<button class="chip lt" data-t="${t}">${t}</button>`).join('')}</div><p class="mut" id="lxData" style="margin-top:12px"></p>`,
+ init:()=>{document.querySelectorAll('#lsEx .lt').forEach(c=>{c.classList.toggle('on',S.topTrig.includes(c.dataset.t));c.onclick=()=>c.classList.toggle('on')});
+   const C=calc(),cnt={};C.keys.forEach(k=>(S.log[k].trig||[]).forEach(t=>cnt[t]=(cnt[t]||0)+1));const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]);
+   $('lxData').textContent=top.length?'A naplód alapján eddig ezek voltak a leggyakoribbak: '+top.join(', ')+'.':'Ha a +1 gombnál bejelölöd az okokat, idővel a naplód is megmutatja a mintáidat.'},
+ save:()=>{const s=[...document.querySelectorAll('#lsEx .lt.on')].map(c=>c.dataset.t);if(!s.length)return'Jelölj be legalább egyet.';S.topTrig=s;return true}},
+{t:'Ha–akkor tervek',tag:'Implementációs szándék',b:'<p>A ha–akkor tervek előre összekötik a kockázatos helyzetet egy konkrét válasszal. Így a pillanatban nem kell dönteni, csak követni a tervet. Alkoholnál és dohányzásnál a kutatások szerint csökkentik a fogyasztást.</p><p>Fogalmazd meg konkrétan: <b>mit</b> csinálsz, és <b>hol</b>.</p>',
+ ex:()=>(S.topTrig.length?S.topTrig:TRIG.slice(0,3)).map(t=>`<label class="l">Ha ${t.toLowerCase()} jön, akkor…</label><input class="pin lx" data-t="${t}" placeholder="${PH[t]||'pl. kimegyek sétálni'}">`).join(''),
+ init:()=>allLx().forEach(x=>x.value=S.plans[x.dataset.t]||''),
+ save:()=>{let n=0;allLx().forEach(x=>{const v=x.value.trim();if(v){S.plans[x.dataset.t]=v;n++}});if(!n)return'Írj legalább egy tervet.';fillPlans();return true}},
+{t:'Tiszta környezet',tag:'Ingerkontroll',b:'<p>Amit nem látsz és nem érsz el könnyen, arra ritkábban gondolsz. Ez az egyik legegyszerűbb, mégis leghatékonyabb lépés.</p><p>Pipáld ki, amit már megcsináltál. Ha valami még hátravan, ma tűzd ki célul.</p>',
+ ex:()=>chk(ENVL),init:()=>allLc().forEach(x=>x.checked=!!S.env[x.dataset.i]),
+ save:()=>{allLc().forEach(x=>S.env[x.dataset.i]=x.checked);if(!allLc().some(x=>x.checked))return'Legalább egy lépést válassz ki, és csináld meg ma.';return true}},
+{t:'Elvonás és alvás',tag:'Tudás',b:'<p>Rendszeres használat után az elvonási tünetek általában 1–2 napon belül jelentkeznek, a 2–6. nap körül a legerősebbek, és többnyire 1–3 hét alatt elmúlnak. Az alvászavar tovább is tarthat.</p><p>A leggyakoribbak: szorongás, ingerlékenység, nehéz alvás, élénk álmok, rossz hangulat, étvágytalanság. Kellemetlenek, de múlnak. Jó előre tudni róluk, mert sokszor ezek váltják ki a sóvárgást.</p><p>Az alvásodon ezek segítenek a legtöbbet. Melyiket vállalod?</p>',
+ ex:()=>chk(SLEEPL),init:()=>allLc().forEach(x=>x.checked=!!S.sleep[x.dataset.i]),
+ save:()=>{allLc().forEach(x=>S.sleep[x.dataset.i]=x.checked);return true}},
+{t:'HALT: mi van a sóvárgás mögött?',tag:'Visszaesés-megelőzés',b:'<p>Sok sóvárgás valójában egy másik szükséglet álruhában. A HALT négy betűje: <b>éhes, dühös, magányos, fáradt</b>. Mielőtt engednél, kérdezd meg magadtól: ezek közül melyik vagyok?</p><p>Próbáld ki most: melyik igaz rád épp?</p>',
+ ex:()=>`<div class="chips">${HALT.map((h,i)=>`<button class="chip lt" data-i="${i}">${h[0]}</button>`).join('')}</div><div id="lxHalt" style="margin-top:12px"></div>`,
+ init:()=>document.querySelectorAll('#lsEx .lt').forEach(c=>c.onclick=()=>{c.classList.toggle('on');const el=$('lxHalt');el.innerHTML='';
+   document.querySelectorAll('#lsEx .lt.on').forEach(o=>{const p=document.createElement('p');p.className='plan';p.textContent=HALT[+o.dataset.i][0]+': '+HALT[+o.dataset.i][1];el.appendChild(p)})}),
+ save:()=>true},
+{t:'Gondolatcsapdák',tag:'Kognitív viselkedésterápia',b:'<p>A CBT szerint gyakran nem a helyzet, hanem egy villámgyors gondolat indítja el a késztetést. Ha felismered a tipikus csapdagondolatokat, válaszolni is tudsz nekik.</p><p>Koppints mindegyikre, és nézd meg a választ.</p>',
+ ex:()=>TRAPS.map(t=>`<details class="trap"><summary>${t[0]}</summary><p>${t[1]}</p></details>`).join('')+'<label class="l">A saját csapdagondolatom (nem kötelező)</label><input class="pin lx" data-i="0" placeholder="pl. „Egy rossz nap után jár ez nekem.”" style="margin-bottom:8px"><input class="pin lx" data-i="1" placeholder="A válaszom rá…">',
+ init:()=>{const t=S.thoughts[0]||['',''];allLx().forEach(x=>x.value=t[+x.dataset.i]||'')},
+ save:()=>{const[a,b]=allLx().map(x=>x.value.trim());if(a&&b)S.thoughts=[[a,b]];return true}},
+{t:'Hullámlovaglás',tag:'Tudatos jelenlét',b:'<p>A tudatos jelenlétre épülő visszaesés-megelőzés egyik eszköze, hogy a késztetést se el nem nyomod, se nem követed, hanem megfigyeled, mint egy hullámot. Hol érzed a testedben? Hogyan változik? Szinte mindig gyengül 10–20 perc alatt.</p><p>A Sóvárgás fülön a Hullámlovaglás eszköz pont ezt gyakoroltatja: lemérheted, mekkora a hullám az elején és a végén.</p>',
+ ex:()=>`<button class="btn" id="lxSurf">🌊 Megnézem a Sóvárgás fülön</button>`,init:()=>{$('lxSurf').onclick=()=>{$('lesson').hidden=true;go('sovargas')}},save:()=>true},
+{t:'Egy ember, aki tudja',tag:'Társas támogatás',b:'<p>A társas támogatás növeli az esélyeidet. Nem kell mindenkinek elmondanod, elég egy ember, akire számíthatsz, és aki néha rákérdez, hogy megy.</p>',
+ ex:()=>`<label class="l">Kinek mondod el?</label><input class="pin lx" data-i="0" placeholder="pl. a legjobb barátom"><label class="l">Üzenet, amit elküldhetsz neki</label><textarea class="lx" data-i="1" style="min-height:96px"></textarea><div class="row" style="margin-top:8px"><button class="btn sm" id="lxCopy">Szöveg másolása</button></div><label class="swr"><input type="checkbox" class="lc" data-i="0"><span>Elküldtem vagy elmondtam neki</span></label>`,
+ init:()=>{const[n,m]=allLx();n.value=S.support.name||'';m.value=S.support.msg||'Szia! Elkezdtem kevesebbet szívni. Nem kell semmit csinálnod, csak jó lenne, ha tudnád, és néha rákérdeznél, hogy megy. Köszi! 💚';allLc()[0].checked=!!S.support.done;
+   $('lxCopy').onclick=async()=>{try{await navigator.clipboard.writeText(m.value);toast('Kimásolva 📋')}catch(e){m.select();toast('Jelöld ki, és másold ki')}}},
+ save:()=>{const[n,m]=allLx();if(!n.value.trim())return'Írd be, kinek mondod el.';S.support={name:n.value.trim(),msg:m.value.trim(),done:allLc()[0].checked};return true}},
+{t:'Jutalmak a mérföldkövekre',tag:'Jutalmazás',b:'<p>A kutatások szerint a jutalmazás rövid távon az egyik leghatékonyabb módszer. Tűzz ki magadnak jutalmakat: akár a megspórolt pénzből is. Amikor eléred a mérföldkövet, Pötty szól.</p>',
+ ex:()=>[3,7,14,30].map(d=>`<label class="l">${d} tiszta nap egymás után</label><input class="pin lx" data-d="${d}" placeholder="${{3:'pl. kedvenc kaja rendelése',7:'pl. mozi',14:'pl. új filament vagy játék',30:'pl. egy hétvégi kirándulás'}[d]}">`).join(''),
+ init:()=>allLx().forEach(x=>x.value=S.rewards[x.dataset.d]||''),
+ save:()=>{let n=0;allLx().forEach(x=>{const v=x.value.trim();S.rewards[x.dataset.d]=v;if(v)n++});if(!n)return'Adj meg legalább egy jutalmat.';return true}},
+{t:'Megcsúszás ≠ visszaesés',tag:'Visszaesés-megelőzés',b:'<p>Marlatt visszaesés-megelőzési modellje szerint egy megcsúszás után sokszor a bűntudat és a „már úgyis mindegy” érzés teszi a botlásból teljes visszaesést. Ezt absztinenciasértési hatásnak hívják.</p><p>A megcsúszás tanulási lehetőség: mi történt, milyen helyzet volt, mit csinálok legközelebb másképp? Írd le most, nyugodt fejjel, mit teszel majd, ha megcsúszol. Pötty megmutatja, ha szükség lesz rá.</p>',
+ ex:()=>`<label class="l">Ha megcsúszom, akkor…</label><textarea class="lx" data-i="0" style="min-height:96px" placeholder="pl. nem büntetem magam, beírom őszintén, megnézem, mi váltotta ki, és holnap újra a tervem szerint megyek."></textarea>`,
+ init:()=>{allLx()[0].value=S.lapsePlan||''},
+ save:()=>{const v=allLx()[0].value.trim();if(!v)return'Írd le röviden a tervedet.';S.lapsePlan=v;return true}},
+{t:'Új esték',tag:'Életmód-egyensúly',b:'<p>A fű gyakran egy egész napszakot tölt ki. Ha kiveszed, űr marad, és ezt érdemes előre megtölteni olyasmivel, ami örömet ad. Mi lenne a te három új esti programod?</p>',
+ ex:()=>inp(['pl. modellezés vagy nyomtatás','pl. edzés vagy séta','pl. főzés, társasjáték, sorozat egy barátommal']),
+ init:()=>allLx().forEach(x=>x.value=S.evening[+x.dataset.i]||''),
+ save:()=>{const v=allLx().map(x=>x.value.trim()).filter(Boolean);if(!v.length)return'Írj legalább egy programot.';S.evening=v;return true}},
+{t:'A hosszú távú terv',tag:'Összegzés',b:'<p>Két hét alatt sokat tanultál magadról. Nézd át az okaidat és a terveidet. Utána írj egy rövid üzenetet a jövőbeli önmagadnak. Pötty időnként megmutatja.</p>',
+ ex:()=>'<div id="lxSum"></div><label class="l">Üzenet a jövőbeli önmagamnak</label><textarea class="lx" data-i="0" style="min-height:96px"></textarea>',
+ init:()=>{const el=$('lxSum');el.innerHTML='';const add=(h,arr)=>{if(!arr.length)return;const b=document.createElement('b');b.textContent=h;el.appendChild(b);const ul=document.createElement('ul');arr.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});el.appendChild(ul)};
+   add('Az okaid',S.reasons);add('A ha–akkor terveid',Object.entries(S.plans).map(([k,v])=>`Ha ${k.toLowerCase()}: ${v}`));add('A jutalmaid',Object.entries(S.rewards).filter(x=>x[1]).map(([d,v])=>`${d} nap: ${v}`));allLx()[0].value=S.future||''},
+ save:()=>{S.future=allLx()[0].value.trim();return true}}];
+function lessonState(i){const d=S.prog.done;if(d[i])return'done';if(i===0)return'open';if(d[i-1]&&d[i-1]!==today)return'open';if(d[i-1])return'tomorrow';return'locked'}
+let curL=0;
+function openLesson(i){curL=i;const L=LESSONS[i];$('lsTag').textContent=`${i+1}. nap · ${L.tag}`;$('lsT').textContent=L.t;$('lsBody').innerHTML=L.b;$('lsEx').innerHTML=L.ex();L.init();
+  $('lsDone').textContent=S.prog.done[i]?'Mentés ✓':'Kész ✓ (+10 XP)';$('lesson').hidden=false;$('lesson').firstElementChild.scrollTop=0}
+$('lsDone').onclick=()=>{const r=LESSONS[curL].save();if(r!==true){toast(r);return}const first=!S.prog.done[curL];if(first)S.prog.done[curL]=today;$('lesson').hidden=true;
+  save(first?`${curL+1}. lecke kész! +10 XP 🍓`:'Elmentve',first)};
+$('lsClose').onclick=()=>{$('lesson').hidden=true};
+$('lesson').onclick=ev=>{if(ev.target===$('lesson'))$('lesson').hidden=true};
+$('lessons').onclick=ev=>{const b=ev.target.closest('[data-l]');if(!b)return;const i=+b.dataset.l,s=lessonState(i);
+  if(s==='locked'){toast('Előbb az előző leckét csináld meg.');return}if(s==='tomorrow'){toast('Ez a lecke holnap nyílik. Naponta egy, hogy legyen időd kipróbálni.');return}openLesson(i)};
+$('maLessonBtn').onclick=()=>{const i=LESSONS.findIndex((_,i)=>!S.prog.done[i]);if(i>=0&&lessonState(i)==='open')openLesson(i);else go('prog')};
+function paintProg(){const done=Object.keys(S.prog.done).length;$('progFill').style.width=done/LESSONS.length*100+'%';$('progTxt').textContent=`${done} / ${LESSONS.length} lecke kész`;
+  $('lessons').innerHTML=LESSONS.map((L,i)=>{const s=lessonState(i);return `<button class="les ${s}" data-l="${i}"><span class="ln">${s==='done'?'✓':i+1}</span><span><b>${L.t}</b><small>${L.tag}${s==='tomorrow'?' · holnap nyílik':''}</small></span><span>${s==='locked'||s==='tomorrow'?'🔒':s==='done'?'':'›'}</span></button>`}).join('');
+  const i=LESSONS.findIndex((_,i)=>!S.prog.done[i]),mc=$('maLesson');
+  if(i<0){mc.hidden=true}else{mc.hidden=false;const s=lessonState(i);$('maLessonT').textContent=`${i+1}. nap: ${LESSONS[i].t}`;
+    $('maLessonS').textContent=s==='open'?'5 perces lecke a programból. Mai leckéd vár!':'Mára megvagy! A következő lecke holnap nyílik.';$('maLessonBtn').textContent=s==='open'?'Megnyitom':'Program megnézése'}
+  const kit=$('kit');kit.innerHTML='';const add=(h,arr)=>{if(!arr.length)return;const b=document.createElement('b');b.textContent=h;kit.appendChild(b);const ul=document.createElement('ul');ul.className='ins';arr.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});kit.appendChild(ul)};
+  add('Az okaim',S.reasons);add('Ha–akkor terveim',Object.entries(S.plans).map(([k,v])=>`Ha ${k.toLowerCase()}: ${v}`));add('Ha megcsúszom',S.lapsePlan?[S.lapsePlan]:[]);
+  add('Támogatóm',S.support.name?[S.support.name+(S.support.done?' (tudja ✓)':'')]:[]);add('Jutalmaim',Object.entries(S.rewards).filter(x=>x[1]).map(([d,v])=>`${d} nap: ${v}`));add('Új esti programjaim',S.evening);
+  if(S.thoughts[0])add('Csapdagondolatom és a válaszom',[S.thoughts[0][0]+' → '+S.thoughts[0][1]]);
+  if(!kit.children.length)kit.innerHTML='<p class="mut">A leckék során ide gyűlnek az okaid, a terveid és a jutalmaid. Bármikor visszanézheted őket.</p>'}
+
+/* ---------- jutalmak, kilépési nap, fokozatos csökkentés ---------- */
+function celebrate(title,text){$('lvPet').innerHTML=svg(Math.max(1,calc().st),'happy');$('lvH').textContent=title;$('lvTxt').textContent=text;$('lvUp').hidden=false;confetti();vib([40,60,40])}
+function checkRewards(C){for(const d of [3,7,14,30]){if(C.cur>=d&&S.rewards[d]&&!S.rewardSeen[d]){S.rewardSeen[d]=today;persist();celebrate(`${d} tiszta nap! 🎉`,'Itt az ideje a jutalmadnak: '+S.rewards[d]);break}}}
+function taperAllow(){if(!(S.settings.goal==='reduce'&&S.taper.on&&S.taper.start))return null;const w=Math.floor((pd(today)-pd(S.taper.start))/(7*864e5)),base=S.settings.baseline,tg=target(),n=S.taper.weeks;
+  return w>=n-1?tg:Math.max(tg,Math.round(base-(base-tg)*(w+1)/n))}
+function paintPlan(){const q=$('quitCard');q.hidden=true;
+  if(S.settings.goal==='quit'&&S.quitDate){const d=Math.round((pd(S.quitDate)-pd(today))/864e5);
+    if(d>0){q.hidden=false;$('quitT').textContent=`🗓️ Még ${d} nap a kilépési napig`;$('quitS').textContent='Addig is: tisztítsd meg a környezeted, írj ha–akkor terveket, és mondd el valakinek. A Program leckéi segítenek.'}
+    else if(d===0){q.hidden=false;$('quitT').textContent='💪 Ma van a kilépési nap!';$('quitS').textContent='Pötty veled van. Ha jön a sóvárgás, nyomd meg az SOS gombot.'}}
+  const a=taperAllow();if(a!=null){const u=sumRange(0,7).u;q.hidden=false;$('quitT').textContent=`📉 Heti keret: ${a} alkalom`;$('quitS').textContent=`Az elmúlt 7 napban: ${u}. `+(u<=a?'Tartod a tervet, szép munka!':'Most kicsit túl vagy rajta, de holnap új nap.')+` A terv ${S.taper.weeks} hét alatt viszi le a heti keretet ${target()}-re.`}
+  $('taperBox').hidden=S.settings.goal!=='reduce';$('quitBox').hidden=S.settings.goal!=='quit';$('taperOn').checked=!!S.taper.on;$('taperW').value=S.taper.weeks;$('quitDate').value=S.quitDate||'';$('quitDate').min=today}
+$('taperOn').onchange=()=>{S.taper.on=$('taperOn').checked;if(S.taper.on&&!S.taper.start)S.taper.start=today;save(S.taper.on?'Fokozatos csökkentés bekapcsolva 📉':'Fokozatos csökkentés kikapcsolva')};
+$('taperW').onchange=()=>{S.taper.weeks=+$('taperW').value;S.taper.start=today;save('A terv újraindult a mai nappal')};
+$('quitDate').onchange=()=>{S.quitDate=$('quitDate').value;save(S.quitDate?'Kilépési nap beállítva 🗓️':'Kilépési nap törölve')};
+$('quitGo').onclick=()=>go('prog');
+
 /* ---------- küldetés ---------- */
 $('questTxt').textContent=QUESTS[qIndex(today)];
 $('questBtn').onclick=()=>{if(S.quests[today])return;S.quests[today]=1;save('Küldetés teljesítve! +10 XP 🍓',true)};
@@ -865,7 +998,7 @@ function render(speak){
   const arr=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),mx=arr.length?arr[0][1]:1;
   $('bars').innerHTML=arr.length?arr.map(([t,v])=>`<div class="bar"><span>${t}</span><div><i style="width:${v/mx*100}%"></i></div><span>${v}</span></div>`).join(''):'<p class="mut">Még nincs adat. Ha beírsz egy alkalmat, jelöld meg, mi váltotta ki.</p>';
   const w=S.crav.won,l=S.crav.lost;$('cravTxt').textContent=w+l?`Eddig ${w} hullámot vészeltél át, ${l} alkalommal nem sikerült.`:'Állítsd be az erősséget, és indítsd az órát.';
-  $('base').value=S.settings.baseline;$('cost').value=S.settings.cost;paintSet();paintMood();paintCmp();paintWeeks();paintParts(C);paintUrges();paintInsights(C,arr);paintGoal();paintSkins(C);paintBoxes(C);renderCal();paintBackup(C)}
+  $('base').value=S.settings.baseline;$('cost').value=S.settings.cost;paintSet();paintMood();paintCmp();paintWeeks();paintParts(C);paintUrges();paintInsights(C,arr);paintGoal();paintSkins(C);paintBoxes(C);renderCal();paintBackup(C);paintProg();paintPlan();checkRewards(C)}
 showIdea();tick();render();gPaint();paintPriv();
 myVer().then(v=>{$('aboutVer').textContent=v?'változat '+v:'böngészős előnézet'});
 if(!S.onb){if(Object.keys(S.log).length){S.onb=1;persist()}else showOnb(0)}
