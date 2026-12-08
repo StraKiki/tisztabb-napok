@@ -2,12 +2,12 @@
   "appId": "app.tisztabbnapok",
   "appName": "Tisztább napok",
   "webDir": "www",
-  "android": {
-    "adjustMarginsForEdgeToEdge": "force"
-  },
   "plugins": {
     "LocalNotifications": {
       "iconColor": "#0f3f3b"
+    },
+    "SystemBars": {
+      "insetsHandling": "css"
     }
   }
 }
