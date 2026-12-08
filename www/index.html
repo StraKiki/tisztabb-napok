@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tisztább napok</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f1,#0b1413);--ink:light-dark(#13201f,#e6eeec);--mut:light-dark(#5b6b69,#94a6a3);--card:light-dark(#fff,#13211f);--line:light-dark(#e2e6e2,#23403c);--teal:#0f3f3b;--acc:#ff6b4a;--sun:#ffc94a;--mint:#7fd8c0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Manrope,sans-serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0 0 10px}h2{font-size:24px}
+.band{padding:clamp(20px,4vw,48px) max(5vw,14px)}.wrap{max-width:720px;margin:0 auto}main.band{padding-bottom:100px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:18px}
+button,input,select,textarea{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:10px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer;transition:transform .12s}
+.btn:active{transform:scale(.95)}.btn.on{background:var(--teal);color:#fff;border-color:var(--teal)}.btn.pri{background:var(--acc);border-color:var(--acc);color:#1a0d08}
+.btn:disabled{opacity:.45}
+.mut{color:var(--mut);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label.l{display:block;font-weight:700;margin:16px 0 8px}
+.pin,select,input[type=number],input[type=time]{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}.pin{width:100%}
+textarea{width:100%;min-height:64px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--mint);color:#0e3a36;border-color:var(--mint);font-weight:700}
+.plan{background:#fff3d6;color:#3a1d0d;border-radius:12px;padding:10px 12px;font-weight:600;margin:12px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{background:radial-gradient(circle at 30% 20%,#1d5e57,var(--teal) 70%);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff55 1px,transparent 1.5px);background-size:46px 46px;opacity:.5;pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.pet{position:relative;aspect-ratio:1;max-width:300px;width:100%;margin:0 auto;cursor:pointer}
+.pet svg{width:100%;height:100%;overflow:visible}
+.bob{animation:bob 3s ease-in-out infinite;transform-origin:100px 186px}@keyframes bob{50%{transform:translateY(-6px) scaleY(1.03)}}
+.aura{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.15}}
+.heart{position:absolute;left:46%;top:35%;font-size:26px;pointer-events:none;animation:hf 1.3s ease-out forwards}@keyframes hf{to{transform:translate(var(--x),-110px) scale(1.3);opacity:0}}
+.say{background:#fff;color:#13201f;border-radius:18px;padding:12px 16px;font-weight:600;position:relative;margin-bottom:16px}
+.say::after{content:"";position:absolute;left:-10px;top:22px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.lvl{font-family:Fredoka,sans-serif;font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0}
+.xpbar{height:14px;border-radius:7px;background:#ffffff26;margin:10px 0 6px;overflow:hidden}.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--sun));border-radius:7px;transition:width .6s}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pills span{background:#ffffff1f;border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}.pills b{color:var(--sun)}
+@media(max-width:600px){.hgrid{grid-template-columns:1fr}.pet{max-width:230px}.say::after{left:50%;top:-10px;border:10px solid transparent;border-bottom-color:#fff;border-top:0}}
+
+.qrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qbig{min-height:76px;font-size:19px;border-radius:18px}
+.mrow{display:flex;gap:6px;flex-wrap:wrap}.mb{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:23px;cursor:pointer;padding:0}.mb.on{box-shadow:0 0 0 3px var(--sun);background:#fff3d6}
+.quest{background:linear-gradient(135deg,#fff3d6,#ffe1d6);color:#3a1d0d;border:0}
+.quest h2{display:flex;justify-content:space-between;gap:10px;align-items:center}.quest h2 small{font-size:14px;font-family:Manrope;font-weight:700;white-space:nowrap}
+.quest p{font-size:19px;font-weight:600;margin:0 0 14px}.quest .btn{background:#3a1d0d;color:#fff;border:0}.quest .btn.done{background:#2c8a6e}
+.step{display:flex;align-items:center;gap:12px}.step b{font-size:28px;min-width:2ch;text-align:center}
+.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big2 .btn{min-height:64px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.d{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:13px;border:2px dashed var(--line);color:var(--mut)}
+.d.z{background:var(--mint);border:0;color:#0e3a36;font-weight:800}.d.l{background:#ffd2c5;border:0;color:#5a1d0d}.d.h{background:var(--acc);border:0;color:#2a0b03}.d.t{box-shadow:0 0 0 3px var(--sun)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13px;color:var(--mut)}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.stats div{background:var(--bg);border-radius:14px;padding:10px 12px}.stats b{display:block;font-size:24px;font-family:Fredoka}.stats small{font-size:13px;color:var(--mut)}
+.wch{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end;border-bottom:2px solid var(--line);margin-top:12px}
+.wc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.wc b{font-size:13px;margin-bottom:3px}.wc i{display:block;width:100%;max-width:40px;border-radius:8px 8px 0 0;background:var(--mint)}.wc i.h{background:var(--acc)}
+.wc i.e{height:10px;background:transparent;border:2px dashed var(--line);border-bottom:0}
+.hl{position:absolute;left:0;right:0;height:0;pointer-events:none}.hl span{position:absolute;left:0;bottom:2px;font-size:12px;background:var(--card);padding:0 5px;border-radius:4px;white-space:nowrap}
+.bl{border-top:2px solid var(--mut);opacity:.6}.tl2{border-top:2px dashed var(--acc)}
+.wlab{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;font-size:12px;color:var(--mut);text-align:center;margin-top:6px;white-space:nowrap}
+.arena{position:relative;height:230px;border-radius:18px;background:linear-gradient(180deg,#123f3b,#1e6b62);overflow:hidden;margin:14px 0}
+.arena .clock{position:absolute;inset:0;display:grid;place-items:center;font-family:Fredoka;font-size:56px;color:#ffffff40;font-variant-numeric:tabular-nums;pointer-events:none}
+.bub{position:absolute;border-radius:50%;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 30% 30%,#fff9,#7fd8c066 45%,#7fd8c022);box-shadow:inset 0 0 0 2px #ffffff80;animation:rise 4.5s linear forwards}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-260px);opacity:.2}}
+.bub.pop{animation:pop .25s forwards}@keyframes pop{to{transform:scale(1.8);opacity:0}}
+.idea{font-size:18px;font-weight:700;margin:0 0 10px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.bd{border-radius:16px;padding:12px;text-align:center;background:var(--bg);border:1px solid var(--line)}
+.bd .ic{font-size:30px;display:block}.bd b{display:block;font-size:14px;margin-top:4px}.bd small{font-size:13px;color:var(--mut)}
+.bd.off{opacity:.45;filter:grayscale(1)}.bd.on{border-color:var(--sun);box-shadow:0 0 0 2px var(--sun) inset}
+.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.sk,.ac{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;font-size:14px}
+.sk span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.sk.on,.ac.on{box-shadow:0 0 0 3px var(--sun) inset}.sk:disabled,.ac:disabled{opacity:.5;cursor:default}.sk small{font-size:12px;color:var(--mut);text-align:center}
+.boxrow{display:flex;gap:16px;align-items:center}.gift{font-size:60px;line-height:1}.gift.shake{animation:shake .7s}
+@keyframes shake{20%{transform:rotate(-14deg)}40%{transform:rotate(14deg) scale(1.15)}60%{transform:rotate(-10deg)}80%{transform:rotate(8deg) scale(1.2)}}
+.accs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:14px}.ac span{font-size:30px}
+.g2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.gbar{height:22px;border-radius:11px;background:var(--line);margin:14px 0 8px;overflow:hidden}.gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--sun));border-radius:11px;transition:width .6s}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar div{height:14px;border-radius:7px;background:var(--line)}.bar div i{display:block;height:100%;border-radius:7px;background:var(--acc)}.bar span:last-child{text-align:right}
+.ins{margin:0;padding-left:20px}.ins li{margin-bottom:8px}
+.rem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rem input[type=checkbox]{width:26px;height:26px;accent-color:var(--teal)}.rem b{display:block}.rem small{color:var(--mut);font-size:13px}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700;min-height:32px}
+.tl{list-style:none;margin:10px 0 0;border-left:3px solid var(--mint);padding-left:18px}.tl li{margin-bottom:12px}.tl b{display:block}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;font-weight:600;z-index:30}
+.cf{position:fixed;top:40%;left:50%;width:10px;height:14px;border-radius:3px;z-index:31;pointer-events:none;animation:cf 1.3s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+.ov{position:fixed;inset:0;background:#0b1413ee;display:grid;place-items:center;z-index:26;padding:20px}.ov[hidden]{display:none}
+.ov>div{background:var(--card);border-radius:24px;padding:24px;text-align:center;max-width:360px;width:100%}
+#sosBtn{position:fixed;right:16px;bottom:16px;z-index:15;min-height:56px;padding:0 22px;border-radius:28px;border:0;background:var(--acc);color:#1a0d08;font-weight:800;font-size:17px;box-shadow:0 6px 20px #0006;cursor:pointer}
+.breath{position:relative;width:200px;height:200px;margin:8px auto 14px}#bc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--mint),#7fd8c033);transform:scale(.45)}
+#bt{position:absolute;inset:0;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-size:26px;color:#0e3a36}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap hgrid">
+  <div class="pet" id="pet" role="button" tabindex="0" aria-label="Pötty, a lényed. Koppints rá!"></div>
+  <div>
+    <div class="say" id="say">Szia!</div>
+    <p class="lvl" id="lvlName">Tojás</p>
+    <div class="xpbar"><i id="xpFill" style="width:0"></i></div>
+    <div style="font-size:14px;opacity:.9" id="xpTxt"></div>
+    <div class="pills"><span>🔥 <b id="streak">0</b> nap sorozat</span><span>🏆 <b id="best">0</b> legjobb</span><span>💶 <b id="sav">€0</b></span></div>
+  </div>
+</div></header>
+
+<main class="band"><div class="wrap">
+<section class="card">
+  <div class="qrow"><button class="btn pri qbig" id="q1">+1 joint</button><button class="btn qbig" id="qClean">🌱 Ma tiszta nap</button></div>
+  <p class="mut" id="qInfo" style="margin:10px 0 0"></p>
+  <div class="row" style="margin-top:12px"><b style="font-size:15px">Hogy vagy ma?</b><div class="mrow" id="moods"></div></div>
+  <div id="qTrig" hidden><p style="font-weight:700;margin:14px 0 8px">Mi váltotta ki?</p><div class="chips" id="qChips"></div><p id="qPlan" class="plan" hidden></p>
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="qDone">Kész</button><button class="btn" id="qUndo">Visszavonás</button></div></div>
+</section>
+
+<section class="card quest">
+  <h2>Mai küldetés <small>+10 XP</small></h2>
+  <p id="questTxt"></p>
+  <button class="btn" id="questBtn">Teljesítettem!</button>
+</section>
+
+<section class="card">
+  <h2>Napló</h2>
+  <div class="row"><select id="day" aria-label="Melyik nap"></select><span class="mut" id="dayState"></span></div>
+  <label class="l">Használtál ezen a napon?</label>
+  <div class="big2"><button class="btn" id="no">🌱 Tiszta nap</button><button class="btn" id="yes">Igen, használtam</button></div>
+  <div id="usedBox" hidden>
+    <label class="l">Hány alkalom?</label>
+    <div class="step"><button id="minus" aria-label="Kevesebb">−</button><b id="n">1</b><button id="plus" aria-label="Több">+</button></div>
+    <label class="l">Mi váltotta ki?</label>
+    <div class="chips" id="trig"></div>
+    <p class="mut">Az őszinte beírás is XP-t ér. Pötty nem haragszik.</p>
+  </div>
+  <label class="l" for="note">Jegyzet (nem kötelező)</label>
+  <textarea id="note" placeholder="Hogy ment a nap? Mi segített?"></textarea>
+  <div class="row" style="margin-top:14px"><button class="btn pri" id="saveDay">Mentés</button><button class="btn" id="delDay" hidden>Bejegyzés törlése</button></div>
+</section>
+
+<section class="card">
+  <h2>Az elmúlt 28 nap</h2>
+  <div class="grid" id="grid"></div>
+  <div class="legend"><span><i style="background:var(--mint)"></i>tiszta</span><span><i style="background:#ffd2c5"></i>a célon belül</span><span><i style="background:var(--acc)"></i>a célnál több</span><span><i style="border:2px dashed var(--line)"></i>nincs beírva</span></div>
+  <div class="stats"><div><b id="wk">–</b><small>alkalom 7 nap alatt</small></div><div><b id="red">–</b><small>csökkentés</small></div><div><b id="cnt">0</b><small>tiszta nap összesen</small></div></div>
+</section>
+
+<section class="card">
+  <h2>Heti alakulás</h2>
+  <p class="mut">Alkalmak hetente az elmúlt 8 hétben. A szürke vonal a kiindulás, a korall szaggatott a célod.</p>
+  <div class="wch" id="wch"></div><div class="wlab" id="wlab"></div>
+</section>
+
+<section class="card">
+  <h2>Sóvárgás? Pukkassz!</h2>
+  <p class="mut">A sóvárgás hulláma 10–20 perc alatt elcsitul. Indítsd el az órát, pukkassz buborékokat, vagy csináld meg az ötletet.</p>
+  <div class="arena" id="arena"><div class="clock" id="clock">10:00</div></div>
+  <p class="idea" id="idea"></p>
+  <div class="row"><button class="btn pri" id="startT">Indítás</button><button class="btn" id="nextIdea">Másik ötlet</button><span class="mut" id="popN"></span></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="won">💪 Elmúlt, kibírtam (+15 XP)</button><button class="btn" id="lost">Most nem sikerült</button></div>
+  <p class="mut" id="cravTxt"></p>
+</section>
+
+<section class="card">
+  <h2>Kitűzők <span class="mut" id="bdN"></span></h2>
+  <div class="badges" id="badges"></div>
+</section>
+
+<section class="card">
+  <h2>Pötty színei</h2>
+  <p class="mut">Új színek nyílnak, ahogy halad a sorozatod. Koppints egyre, hogy átöltöztesd Pöttyet.</p>
+  <div class="skins" id="skins"></div>
+</section>
+
+<section class="card">
+  <h2>Ajándékdobozok</h2>
+  <p class="mut">Minden 3. tiszta nap, 5. legyőzött sóvárgás és 4. küldetés után kapsz egy dobozt, benne egy kiegészítővel Pöttynek.</p>
+  <div class="boxrow"><div class="gift" id="gift">🎁</div><div><b id="boxN">0 bontatlan doboz</b><div style="margin-top:8px"><button class="btn pri" id="openBox">Kibontás</button></div></div></div>
+  <p id="boxRes" class="plan" hidden></p>
+  <div class="accs" id="accs"></div>
+</section>
+
+<section class="card">
+  <h2>Mire spórolok?</h2>
+  <p class="mut">Amit nem költesz fűre, azt itt látod gyűlni egy saját célra.</p>
+  <div class="g2"><input class="pin" id="gName" placeholder="pl. új filamentcsomag" aria-label="Cél neve"><input class="pin" id="gAmt" type="number" min="1" inputmode="decimal" placeholder="€" aria-label="Összeg euróban"></div>
+  <div class="gbar"><i id="gFill"></i></div>
+  <p id="gTxt" style="font-weight:700;margin:0 0 12px"></p>
+  <button class="btn pri" id="saveGoal">Cél mentése</button>
+</section>
+
+<section class="card">
+  <h2>Mikor szoktál?</h2>
+  <p class="mut">A leggyakoribb kiváltó okok. Ezekre érdemes előre B-tervet kitalálni.</p>
+  <div id="bars"></div>
+</section>
+
+<section class="card">
+  <h2>Mit mutatnak az adataid?</h2>
+  <ul class="ins" id="ins"></ul>
+</section>
+
+<section class="card">
+  <h2>B-terveim</h2>
+  <p class="mut">Mit csinálsz inkább, amikor ez jön? Ha beírsz egy jointot ezzel az okkal, Pötty emlékeztet rá, és az értesítésekben is felbukkan.</p>
+  <div id="plans"></div>
+  <button class="btn pri" id="savePlans" style="margin-top:16px">B-tervek mentése</button>
+</section>
+
+<section class="card">
+  <h2>Emlékeztetők</h2>
+  <p class="mut">A telefon küldi őket, internet nélkül is. Az esti emlékeztető elmarad, ha már beírtad a napot, a reggeli pedig, ha már teljesítetted a küldetést.</p>
+  <div id="rems"></div>
+  <div class="row" style="margin-top:14px"><button class="btn pri" id="saveRem">Emlékeztetők mentése</button><button class="btn" id="testRem">Próbaértesítés</button></div>
+  <p class="mut" id="remState"></p>
+</section>
+
+<section class="card">
+  <h2>Beállítások és tudnivalók</h2>
+  <label class="l">Mi a célod?</label>
+  <div class="row"><button class="btn" data-goal="quit">Teljes leszokás</button><button class="btn" data-goal="reduce">90%-os csökkentés</button></div>
+  <label class="l" for="base">Hány alkalom volt egy átlagos héten eddig?</label>
+  <input type="number" id="base" min="1" max="200" inputmode="numeric">
+  <label class="l" for="cost">Mennyibe kerül egy alkalom kb.? (€)</label>
+  <input type="number" id="cost" min="0" step="0.5" inputmode="decimal">
+  <p class="mut" id="goalTxt"></p>
+  <button class="btn pri" id="saveSet">Beállítások mentése</button>
+  <details style="margin-top:16px"><summary>Adatok mentése és áthozása</summary>
+    <p class="mut">Az adataid csak ezen a telefonon vannak. Néha exportáld és mentsd el valahova a szöveget. A Claude-os változatból is így hozhatod át az adataidat: ott exportálsz, itt beilleszted és importálsz.</p>
+    <textarea id="io" placeholder="Ide illeszd be az exportált adatokat…" style="min-height:110px;font-size:13px"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" id="expBtn">Exportálás</button><button class="btn" id="impBtn">Importálás</button></div></details>
+  <details><summary>Hogyan kapsz XP-t?</summary>
+    <p>Tiszta nap: 20 XP, és a sorozat minden napja +2 bónuszt ad (legfeljebb +20). Használat a célon belül: 8 XP. A célnál több, de őszintén beírva: 3 XP. Legyőzött sóvárgás: 15 XP. Napi küldetés: 10 XP. Hangulat beírása: 3 XP.</p>
+    <p>Pötty szintjei: Tojás → Pötyi-bébi (60) → Kis Pötty (160) → Pötty (320) → Szárnyas Pötty (560) → Pötty király (900) → Legendás Pötty (1400).</p></details>
+  <details><summary>Mire számíts az első hetekben</summary>
+    <ul class="tl"><li><b>1–3. nap</b>Ingerlékenység, nyugtalanság, kisebb étvágy, nehéz elalvás. Ez normális, és múlik.</li>
+    <li><b>4–7. nap</b>Gyakran ekkor a legerősebb a sóvárgás, és élénkek az álmok. Mozgás, korai lefekvés, kevesebb koffein segít.</li>
+    <li><b>2. hét</b>A legtöbb tünet enyhül, az alvás rendeződik.</li>
+    <li><b>3–4. hét</b>Tisztább fej, több energia. A rutinhelyzetek maradnak a fő kihívás.</li></ul></details>
+  <details><summary>Segítség</summary>
+    <p><b>Háziorvos (huisarts):</b> ingyenes beutalás ADHD-vizsgálatra és addiktológiai segítségre.</p>
+    <p><b>Jellinek:</b> anonim online önsegítő program és tanácsadás: jellinek.nl</p></details>
+</section>
+</div></main>
+
+<button id="sosBtn">🛟 SOS</button>
+<div id="sos" class="ov" hidden><div><h2>Lélegezz velem</h2><p class="mut" style="margin:0">4 mp be, 4 mp tartsd, 6 mp ki. Néhány kör után a hullám gyengül.</p>
+<div class="breath"><div id="bc"></div><b id="bt">Be</b></div>
+<p id="sosIdea" class="plan"></p>
+<div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri" id="sosGame">Buborékjáték</button><button class="btn" id="sosClose">Jobban vagyok</button></div></div></div>
+<div id="lvUp" class="ov" hidden><div><div id="lvPet" style="width:180px;height:180px;margin:0 auto"></div><h2>Pötty kifejlődött!</h2><p id="lvTxt"></p><button class="btn pri" id="lvOk">Juhú!</button></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const DEF={settings:{goal:'reduce',baseline:14,cost:5},log:{},crav:{won:0,lost:0},t:0};
+let S;
+try{S=JSON.parse(localStorage.getItem('tn-state')||'null')||DEF}catch(e){S=DEF}
+function norm(){S.settings=S.settings||DEF.settings;S.log=S.log||{};S.crav=S.crav||{won:0,lost:0};S.quests=S.quests||{};S.pops=S.pops||0;S.plans=S.plans||{};S.skin=S.skin||0;S.mood=S.mood||{};S.acc=S.acc||[];S.opened=S.opened||0;if(S.wear===undefined)S.wear=null;S.goalName=S.goalName||'';S.goalAmt=S.goalAmt||0;
+  S.rem=S.rem||{morning:{on:true,t:'08:00'},danger:{on:true,t:'18:00'},evening:{on:true,t:'21:00'}}}
+norm();
+const TRIG=['Unalom','Stressz','Elalvás','Társaság','Esti rutin','Fáradtság','Rossz kedv','Egyéb'];
+const IDEAS=['Menj ki 10 percre sétálni, akár a ház körül.','Igyál meg egy nagy pohár hideg vizet, lassan.','Csinálj 20 guggolást vagy fekvőtámaszt.','Nyiss meg egy 3D-modellt, és dolgozz rajta 10 percet.','Zuhanyozz le, váltakozva meleg és hűvös vízzel.','Írj valakinek, akivel rég beszéltél.','Tegyél be egy pörgős számot, és mozogj rá.','Rágj egy erős mentolos rágót, vagy egyél valami ropogósat.','Írd le, mi váltotta ki most a sóvárgást.','Rakj rendet egyetlen fiókban vagy az asztalodon.'];
+const QUESTS=['Igyál meg ma 2 liter vizet.','Menj el egy 20 perces sétára.','Feküdj le ma 30 perccel korábban.','Tervezz vagy nyomtass ki valami újat.','Írj egy barátodnak, csak úgy.','Csinálj 30 guggolást a nap folyamán.','Este 9 után fél óráig ne nézz képernyőt.','Főzz magadnak valami finomat.','Írj le 3 dolgot, ami ma jól ment.','Hallgass végig egy új albumot.','Rakj rendet a munkaasztalodon.','Menj ki napfényre legalább 15 percre.','Sóvárgáskor kérdezd meg magadtól: mire van most valójában szükségem?','Tölts 15 percet egy hobbival, telefon nélkül.'];
+const LV=[0,60,160,320,560,900,1400],NAMES=['Tojás','Pötyi-bébi','Kis Pötty','Pötty','Szárnyas Pötty','Pötty király','Legendás Pötty'];
+const SAY={egg:['…kopp-kopp… Még a tojásban vagyok. Szerezz XP-t, és kikelek!','Meleg van itt bent. Egy tiszta nap segítene kikelni!'],happy:['Ma tiszta nap! Büszke vagyok rád.','Érzem, hogy nőök! Még több ilyen napot!','Ez az! Új pötty a naptárba!'],calm:['Semmi baj. Holnap új nap.','Az őszinte napló is fejlődés.','Pihenjünk, holnap újra próbáljuk együtt.'],curious:['Szia! Hogy telt a napod? Írd be!','Ma még nem írtál a naplóba.','Van ma küldetésünk, nézd meg!']};
+const PETSAY=['Hihi, ez csiklandoz! 💚','Köszi a simit!','Együtt megcsináljuk.','Ma is számíthatsz rám.','Pötty-pötty! (ez örömöt jelent)'];
+const SKINS=[['Menta','#7fd8c0','#c4f1e3','#5cc4a8','#4fb59a',()=>true,''],['Barack','#ffb38a','#ffe2d0','#f08f62','#de7a4c',C=>C.best>=3,'3 napos sorozat'],['Levendula','#b9a6ff','#e6deff','#9580ee','#8268dc',()=>S.crav.won>=3,'3 legyőzött sóvárgás'],['Égkék','#7cc4ff','#d3ecff','#4fa6ea','#3d92d6',()=>Object.keys(S.quests).length>=5,'5 küldetés'],['Napsárga','#ffd45e','#fff0bf','#f0b92e','#dba21c',C=>C.best>=7,'7 napos sorozat'],['Rózsa','#ff9fc2','#ffe0ec','#f077a3','#dc5f8e',C=>C.best>=14,'14 napos sorozat']];
+const ACC=[['🎩','Cilinder','top',34],['🧢','Sapka','top',32],['🕶️','Napszemüveg','eyes',38],['🎀','Masni','side',26],['🌸','Virág','side',26],['🧣','Sál','neck',34],['🎧','Fejhallgató','top',40],['⭐','Csillag','side',24]];
+const PH={'Unalom':'pl. 10 perc modellezés vagy nyomtatás','Stressz':'pl. séta a háztömb körül','Elalvás':'pl. tea, podcast, telefon a másik szobába','Társaság':'pl. alkoholmentes sör, korábban hazamegyek','Esti rutin':'pl. zuhany, aztán olvasás','Fáradtság':'pl. ma korai lefekvés','Rossz kedv':'pl. írok valakinek, vagy kimegyek'};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const nextK=k=>{const d=pd(k);return dk(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1))};
+const ago=i=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate()-i)};
+const today=dk(ago(0));
+const qIndex=k=>[...k].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)%QUESTS.length;
+const target=()=>S.settings.goal==='quit'?0:Math.max(1,Math.round(S.settings.baseline*0.1));
+const dayLim=()=>S.settings.goal==='quit'?0:Math.max(1,Math.ceil(target()/7));
+function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,2800)}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=['#7fd8c0','#ff6b4a','#ffc94a','#fff'];
+  for(let i=0;i<28;i++){const s=document.createElement('span');s.className='cf';s.style.background=c[i%4];
+    s.style.setProperty('--x',(Math.random()*360-180)+'px');s.style.setProperty('--y',(Math.random()*-320+60)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1400)}}
+function calc(){
+  const keys=Object.keys(S.log).sort();let xp=0,run=0,best=0,prev=null,clean=0;
+  for(const k of keys){const e=S.log[k];
+    if(e.n===0){run=(prev&&nextK(prev)===k&&S.log[prev].n===0)?run+1:1;clean++;xp+=20+Math.min(20,(run-1)*2)}
+    else{run=0;xp+=e.n<=dayLim()?8:3}
+    best=Math.max(best,run);prev=k}
+  xp+=S.crav.won*15+S.crav.lost*2+Object.keys(S.quests).length*10+Object.keys(S.mood).length*3;
+  let st=0;LV.forEach((v,i)=>{if(xp>=v)st=i});
+  let i=S.log[today]?0:1,cur=0;while(S.log[dk(ago(i))]&&S.log[dk(ago(i))].n===0){cur++;i++}
+  return{xp,st,best,clean,cur,keys}}
+function creature(st,mood){
+  const r=44+st*6,cy=126,ex=r*.36,ey=cy-r*.12;
+  let s=`<ellipse cx="100" cy="188" rx="${st?r*.85:42}" ry="8" fill="rgba(0,0,0,.2)"/>`;
+  if(st===0)return s+`<g class="bob"><ellipse cx="100" cy="126" rx="48" ry="62" fill="#f3efe6"/><ellipse cx="84" cy="100" rx="13" ry="20" fill="#fff" opacity=".8"/><circle cx="120" cy="134" r="8" fill="#7fd8c0"/><circle cx="90" cy="154" r="6" fill="#ff8a6a"/><circle cx="114" cy="98" r="5" fill="#ffc94a"/><path d="M78 120 l8 6 l6 -8 l8 7" stroke="#c9bfa8" stroke-width="2" fill="none"/></g>`;
+  if(st>=6)s=`<circle class="aura" cx="100" cy="${cy}" r="${r+24}" fill="none" stroke="#ffc94a" stroke-width="4"/>`+s;
+  let g='';
+  if(st>=4)g+=`<ellipse cx="${100-r-8}" cy="${cy-12}" rx="26" ry="13" fill="#d6f6ec" transform="rotate(-28 ${100-r-8} ${cy-12})"/><ellipse cx="${100+r+8}" cy="${cy-12}" rx="26" ry="13" fill="#d6f6ec" transform="rotate(28 ${100+r+8} ${cy-12})"/>`;
+  if(st>=2)g+=`<ellipse cx="${100-r*.55}" cy="${cy-r*.8}" rx="12" ry="19" fill="#5cc4a8" transform="rotate(-18 ${100-r*.55} ${cy-r*.8})"/><ellipse cx="${100+r*.55}" cy="${cy-r*.8}" rx="12" ry="19" fill="#5cc4a8" transform="rotate(18 ${100+r*.55} ${cy-r*.8})"/>`;
+  g+=`<ellipse cx="${100-r*.45}" cy="${cy+r*.82}" rx="14" ry="8" fill="#4fb59a"/><ellipse cx="${100+r*.45}" cy="${cy+r*.82}" rx="14" ry="8" fill="#4fb59a"/>`;
+  g+=`<ellipse cx="100" cy="${cy}" rx="${r}" ry="${r*.88}" fill="#7fd8c0"/><ellipse cx="100" cy="${cy+r*.32}" rx="${r*.6}" ry="${r*.4}" fill="#c4f1e3"/><ellipse cx="${100-r*.42}" cy="${cy-r*.48}" rx="${r*.22}" ry="${r*.12}" fill="#fff" opacity=".65"/>`;
+  const L=`stroke="#13201f" stroke-width="4" stroke-linecap="round" fill="none"`;
+  if(mood==='happy')g+=`<path d="M${100-ex-8} ${ey} q8 -11 16 0" ${L}/><path d="M${100+ex-8} ${ey} q8 -11 16 0" ${L}/><path d="M90 ${ey+15} q10 11 20 0" ${L}/>`;
+  else if(mood==='calm')g+=`<path d="M${100-ex-7} ${ey} h14" ${L}/><path d="M${100+ex-7} ${ey} h14" ${L}/><path d="M94 ${ey+17} h12" ${L}/>`;
+  else g+=`<circle cx="${100-ex}" cy="${ey}" r="7" fill="#13201f"/><circle cx="${100+ex}" cy="${ey}" r="7" fill="#13201f"/><circle cx="${100-ex+2}" cy="${ey-2}" r="2.5" fill="#fff"/><circle cx="${100+ex+2}" cy="${ey-2}" r="2.5" fill="#fff"/><circle cx="100" cy="${ey+17}" r="4" fill="#13201f"/>`;
+  g+=`<circle cx="${100-ex-12}" cy="${ey+12}" r="7" fill="#ff9b85" opacity=".6"/><circle cx="${100+ex+12}" cy="${ey+12}" r="7" fill="#ff9b85" opacity=".6"/>`;
+  if(st===3||st===4)g+=`<path d="M100 ${cy-r*.88} Q110 ${cy-r-20} 100 ${cy-r-32}" stroke="#2c6f63" stroke-width="3" fill="none"/><circle cx="100" cy="${cy-r-34}" r="7" fill="#ff6b4a"/>`;
+  if(st>=5)g+=`<path d="M82 ${cy-r*.84} l5 -22 l13 12 l13 -12 l5 22 z" fill="#ffc94a" stroke="#e0a520" stroke-width="2"/>`;
+  const P=SKINS[S.skin]||SKINS[0];g=g.replace(/#7fd8c0/g,P[1]).replace(/#c4f1e3/g,P[2]).replace(/#5cc4a8/g,P[3]).replace(/#4fb59a/g,P[4]);
+  if(S.wear!=null&&ACC[S.wear]){const a=ACC[S.wear],pos={top:[100,cy-r*.92],eyes:[100,ey],neck:[100,cy+r*.45],side:[100+r*.62,cy-r*.62]}[a[2]];g+=`<text x="${pos[0]}" y="${pos[1]}" font-size="${Math.round(a[3]*(1+st*.08))}" text-anchor="middle" dominant-baseline="central">${a[0]}</text>`}
+  return s+`<g class="bob">${g}</g>`}
+const svg=(st,m)=>`<svg viewBox="0 0 200 200">${creature(st,m)}</svg>`;
+
+/* mentés és értesítések */
+const LN=()=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
+function persist(){S.t=Date.now();try{localStorage.setItem('tn-state',JSON.stringify(S))}catch(e){}clearTimeout(persist.h);persist.h=setTimeout(scheduleAll,800)}
+const TITLE={morning:'Mai küldetés 🎯',danger:'Közeleg az este 🛟',evening:'Pötty vár 🌱'};
+const EVE=['Írd be a mai napodat, Pötty vár.','Hogy ment a nap? Egy koppintás az egész.','Pötty kíváncsi, milyen napod volt. 💚'];
+function body(type,key,d,C){
+  if(type==='morning')return QUESTS[qIndex(key)];
+  if(type==='danger'){const pl=Object.values(S.plans);return pl.length?'A B-terved: '+pick(pl):'Mi a terved ma estére? Nézd meg a B-terveidet.'}
+  return d===0&&C.cur>0?`🔥 ${C.cur} napos sorozatod van! Írd be a mai napot.`:pick(EVE)}
+async function scheduleAll(){const L=LN();if(!L)return;
+  try{const p=await L.checkPermissions();if(p.display!=='granted')return;
+    const pend=await L.getPending();const old=pend.notifications.filter(n=>n.id>=1000);if(old.length)await L.cancel({notifications:old.map(n=>({id:n.id}))});
+    const list=[],C=calc(),now=new Date();
+    for(let d=0;d<14;d++){const day=ago(-d),key=dk(day);
+      [['morning',0],['danger',1],['evening',2]].forEach(([type,ix])=>{const r=S.rem[type];if(!r||!r.on)return;
+        const[h,m]=r.t.split(':').map(Number),at=new Date(day.getFullYear(),day.getMonth(),day.getDate(),h,m);if(at<=now)return;
+        if(type==='evening'&&S.log[key])return;if(type==='morning'&&S.quests[key])return;
+        list.push({id:1000+d*3+ix,title:TITLE[type],body:body(type,key,d,C),schedule:{at,allowWhileIdle:true}})})}
+    if(list.length)await L.schedule({notifications:list})}catch(e){console.log('notif',e)}}
+const REMS=[['morning','Reggeli küldetés','A napi kihívás'],['danger','Veszélyes óra','Emlékeztető a B-tervedre'],['evening','Esti napló','Ha még nem írtad be a napot']];
+$('rems').innerHTML=REMS.map(([k,t,s])=>`<div class="rem"><input type="checkbox" id="rc-${k}" aria-label="${t}"><label for="rc-${k}"><b>${t}</b><small>${s}</small></label><input type="time" id="rt-${k}"></div>`).join('');
+REMS.forEach(([k])=>{$('rc-'+k).checked=S.rem[k].on;$('rt-'+k).value=S.rem[k].t});
+async function ensurePerm(){const L=LN();if(!L){$('remState').textContent='Az emlékeztetők csak a telefonos alkalmazásban működnek.';return null}
+  let p=await L.checkPermissions();if(p.display!=='granted')p=await L.requestPermissions();
+  if(p.display!=='granted'){$('remState').textContent='Az értesítések le vannak tiltva. Engedélyezd őket a telefon Beállítások → Alkalmazások → Tisztább napok menüjében.';return null}
+  $('remState').textContent='';return L}
+$('saveRem').onclick=async()=>{REMS.forEach(([k])=>{S.rem[k]={on:$('rc-'+k).checked,t:$('rt-'+k).value||S.rem[k].t}});persist();
+  if(await ensurePerm()){await scheduleAll();toast('Emlékeztetők beállítva ⏰')}};
+$('testRem').onclick=async()=>{const L=await ensurePerm();if(!L)return;
+  await L.schedule({notifications:[{id:999,title:'Pötty 💚',body:'Szia! Így fognak kinézni az emlékeztetők.',schedule:{at:new Date(Date.now()+4000),allowWhileIdle:true}}]});toast('4 másodperc múlva jön a próbaértesítés')};
+
+function save(msg,party){const before=calc().st;persist();render();if(msg)toast(msg);if(party)confetti();
+  const after=calc().st;if(after>before)levelUp(after)}
+function levelUp(st){$('lvPet').innerHTML=svg(st,'happy');$('lvTxt').textContent='Új szint: '+NAMES[st]+'. Ezt te érted el.';$('lvUp').hidden=false;confetti();
+  try{localStorage.setItem('tn-seen',st)}catch(e){}}
+$('lvOk').onclick=()=>{$('lvUp').hidden=true};
+
+/* gyors beírás */
+$('qChips').innerHTML=TRIG.map(t=>`<button class="chip" data-q="${t}">${t}</button>`).join('');
+function loadDayIfToday(){if($('day').value===today)loadDay()}
+function paintQuick(e){const n=e?e.n:0;
+  $('qInfo').textContent=!e?'Ma még nincs bejegyzés. Egy koppintás elég.':n===0?'Ma tiszta nap van beírva. 🌱':`Ma eddig: ${n} alkalom.`+(S.settings.goal==='reduce'?` Napi keret: ${dayLim()}.`:'');
+  $('qClean').disabled=!!(e&&e.n>0);
+  const tr=e?e.trig||[]:[];document.querySelectorAll('#qChips .chip').forEach(c=>c.classList.toggle('on',tr.includes(c.dataset.q)))}
+$('q1').onclick=()=>{const e=S.log[today]||{n:0,trig:[],note:''};e.n=Math.min(30,e.n+1);S.log[today]=e;$('qTrig').hidden=false;$('qPlan').hidden=true;save('+1 beírva. Az őszinteség is XP-t ér.');loadDayIfToday()};
+$('qChips').onclick=ev=>{const t=ev.target.dataset&&ev.target.dataset.q;const e=S.log[today];if(!t||!e)return;const tr=e.trig||[];e.trig=tr.includes(t)?tr.filter(x=>x!==t):[...tr,t];persist();render();loadDayIfToday();
+  const p=S.plans[t];if(p&&e.trig.includes(t)){$('qPlan').hidden=false;$('qPlan').textContent='🛟 Legközelebb próbáld a B-tervedet: '+p}};
+$('qDone').onclick=()=>{$('qTrig').hidden=true;toast('Elmentve. Holnap új nap!')};
+$('qUndo').onclick=()=>{const e=S.log[today];if(!e||e.n<1)return;e.n--;if(e.n===0)delete S.log[today];$('qTrig').hidden=true;save('Visszavonva');loadDayIfToday()};
+$('qClean').onclick=()=>{const e=S.log[today];if(e&&e.n>0)return;S.log[today]={n:0,trig:[],note:e?e.note||'':''};save('Tiszta nap! Pötty örül. 🌱',true);loadDayIfToday()};
+/* hangulat */
+$('moods').innerHTML=['😣','😕','😐','🙂','😄'].map((m,i)=>`<button class="mb" data-m="${i+1}" aria-label="Hangulat ${i+1} az 5-ből">${m}</button>`).join('');
+$('moods').onclick=ev=>{const b=ev.target.closest('.mb');if(!b)return;const first=!S.mood[today];S.mood[today]=+b.dataset.m;save(first?'Hangulat beírva, +3 XP':'Hangulat frissítve')};
+function paintMood(){document.querySelectorAll('.mb').forEach(b=>b.classList.toggle('on',S.mood[today]===+b.dataset.m))}
+/* Pötty simogatás */
+function petMe(){$('say').textContent=pick(PETSAY);for(let i=0;i<5;i++){const h=document.createElement('span');h.className='heart';h.textContent=['💚','💛','🧡'][i%3];h.style.setProperty('--x',(Math.random()*120-60)+'px');h.style.animationDelay=(i*80)+'ms';$('pet').appendChild(h);setTimeout(()=>h.remove(),1600)}}
+$('pet').onclick=petMe;$('pet').onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();petMe()}};
+/* heti grafikon */
+function paintWeeks(){const H=170,W=[];for(let w=7;w>=0;w--){let s=0,l=0;for(let j=0;j<7;j++){const x=S.log[dk(ago(w*7+j))];if(x){s+=x.n;l++}}W.push({s,l,w})}
+  const base=S.settings.baseline,tg=target(),mx=Math.max(base,...W.map(o=>o.s),1)*1.12,px=v=>Math.round(v/mx*H);
+  $('wch').style.height=(H+24)+'px';
+  $('wch').innerHTML=W.map(o=>`<div class="wc">${o.l?`<b>${o.s}</b><i class="${o.s>tg?'h':''}" style="height:${Math.max(4,px(o.s))}px"></i>`:'<i class="e"></i>'}</div>`).join('')+`<div class="hl bl" style="bottom:${px(base)}px"><span>kiindulás: ${base}</span></div>`+(tg?`<div class="hl tl2" style="bottom:${px(tg)}px"><span>cél: ${tg}</span></div>`:'');
+  $('wlab').innerHTML=W.map(o=>`<span>${o.w===0?'most':'−'+o.w+' h'}</span>`).join('')}
+/* színek */
+function paintSkins(C){$('skins').innerHTML=SKINS.map((k,i)=>{const ok=k[5](C);return `<button class="sk ${S.skin===i?'on':''}" data-i="${i}" ${ok?'':'disabled'}><span style="background:${k[1]}">${ok?'':'🔒'}</span><b>${k[0]}</b>${ok?'':`<small>${k[6]}</small>`}</button>`}).join('')}
+$('skins').onclick=ev=>{const b=ev.target.closest('.sk');if(!b||b.disabled)return;S.skin=+b.dataset.i;save('Pötty új színt kapott! ✨',true)};
+/* ajándékdobozok */
+const earned=C=>Math.floor(C.clean/3)+Math.floor(S.crav.won/5)+Math.floor(Object.keys(S.quests).length/4);
+function paintBoxes(C){const u=Math.max(0,earned(C)-S.opened);$('boxN').textContent=u+' bontatlan doboz';$('openBox').disabled=!u;
+  $('accs').innerHTML=ACC.map((a,i)=>{const own=S.acc.includes(i);return `<button class="ac ${S.wear===i?'on':''}" data-a="${i}" ${own?'':'disabled'}><span>${own?a[0]:'❓'}</span>${own?a[1]:'még titok'}</button>`}).join('')}
+$('openBox').onclick=()=>{if(earned(calc())-S.opened<=0)return;const g=$('gift');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');
+  setTimeout(()=>{S.opened++;const pool=ACC.map((_,i)=>i).filter(i=>!S.acc.includes(i));let msg;
+    if(pool.length){const i=pick(pool);S.acc.push(i);S.wear=i;msg=`A dobozban: ${ACC[i][0]} ${ACC[i][1]}! Pötty már viseli is.`}else msg='Minden kiegészítőd megvan! Pötty nagyon büszke rád. 🎉';
+    $('boxRes').hidden=false;$('boxRes').textContent=msg;save('Doboz kibontva! 🎁',true)},700)};
+$('accs').onclick=ev=>{const b=ev.target.closest('.ac');if(!b||b.disabled)return;const i=+b.dataset.a;S.wear=S.wear===i?null:i;save(S.wear===null?'Kiegészítő levéve':'Pötty felvette! ✨')};
+/* spórolási cél */
+$('gName').value=S.goalName;$('gAmt').value=S.goalAmt||'';
+function savedEur(){const ks=Object.keys(S.log),used=ks.reduce((a,k)=>a+S.log[k].n,0);return Math.max(0,(S.settings.baseline/7*ks.length-used)*S.settings.cost)}
+function paintGoal(){const sv=savedEur();
+  if(!S.goalAmt){$('gFill').style.width='0';$('gTxt').textContent='Adj meg egy célt, és figyeld, ahogy telik.';return}
+  const p=Math.min(100,sv/S.goalAmt*100);$('gFill').style.width=p+'%';
+  $('gTxt').textContent=`€${Math.round(sv)} / €${S.goalAmt}`+(S.goalName?': '+S.goalName:'')+(p>=100?'. Megvan! Jutalmazd meg magad. 🎉':` (${Math.round(p)}%)`)}
+$('saveGoal').onclick=()=>{S.goalName=$('gName').value.trim();S.goalAmt=Math.max(0,parseFloat($('gAmt').value)||0);save('Spórolási cél elmentve 💶')};
+/* B-tervek */
+$('plans').innerHTML=TRIG.filter(t=>t!=='Egyéb').map((t,i)=>`<label class="l" for="pl${i}">${t}</label><input class="pin" id="pl${i}" data-p="${t}" placeholder="${PH[t]||''}">`).join('');
+const fillPlans=()=>document.querySelectorAll('#plans .pin').forEach(i=>i.value=S.plans[i.dataset.p]||'');fillPlans();
+$('savePlans').onclick=()=>{document.querySelectorAll('#plans .pin').forEach(i=>{const v=i.value.trim();if(v)S.plans[i.dataset.p]=v;else delete S.plans[i.dataset.p]});save('B-tervek elmentve 🛟')};
+/* elemzés */
+function paintInsights(C,arr){const L=[],cm=[],um=[],av=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  C.keys.forEach(k=>{const m=S.mood[k];if(m)(S.log[k].n===0?cm:um).push(m)});
+  if(cm.length>=2&&um.length>=2)L.push(`Tiszta napokon átlagosan ${av(cm).toFixed(1)}, használós napokon ${av(um).toFixed(1)} a hangulatod (1–5 skálán).`);
+  const wd=[0,0,0,0,0,0,0];C.keys.forEach(k=>wd[pd(k).getDay()]+=S.log[k].n);const tot=wd.reduce((a,b)=>a+b,0);
+  if(tot>=3){const D=['vasárnap','hétfő','kedd','szerda','csütörtök','péntek','szombat'];L.push(`A hét legnehezebb napja eddig: ${D[wd.indexOf(Math.max(...wd))]}. Arra a napra tervezz előre programot.`)}
+  if(arr.length){const t=arr[0][0];L.push(`A leggyakoribb kiváltó ok: ${t}.`+(S.plans[t]?` A B-terved rá: ${S.plans[t]}`:' Még nincs rá B-terved, írj egyet!'))}
+  let a=0,b=0,la=0,lb=0;for(let j=0;j<28;j++){const x=S.log[dk(ago(j))];if(!x)continue;if(j<14){la++;if(x.n===0)a++}else{lb++;if(x.n===0)b++}}
+  if(la>=3&&lb>=3)L.push(`Az elmúlt 2 hétben ${a} tiszta napod volt, előtte ${b}.`+(a>b?' Javulsz! 📈':''));
+  if(!L.length)L.push('Pár nap naplózás után itt jelennek meg a saját mintáid.');
+  const ul=$('ins');ul.innerHTML='';L.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li)})}
+/* SOS */
+let bT=null;const BR=[['Be',4000,'scale(1)'],['Tartsd',4000,'scale(1)'],['Ki',6000,'scale(.45)']];
+function breathe(i){const p=BR[i%3];$('bt').textContent=p[0];$('bc').style.transition=`transform ${p[1]}ms ease-in-out`;$('bc').style.transform=p[2];bT=setTimeout(()=>breathe(i+1),p[1])}
+function sosClose(){clearTimeout(bT);$('bc').style.transition='none';$('bc').style.transform='scale(.45)';$('sos').hidden=true}
+$('sosBtn').onclick=()=>{const pl=Object.values(S.plans);$('sosIdea').textContent=pl.length?'🛟 A B-terved: '+pick(pl):'💡 '+pick(IDEAS);$('sos').hidden=false;breathe(0)};
+$('sosClose').onclick=()=>{sosClose();toast('Szép munka. Ha kibírtad, nyomd meg a „Kibírtam” gombot is.')};
+$('sosGame').onclick=()=>{sosClose();$('arena').scrollIntoView({behavior:'smooth',block:'center'});if(!tm)$('startT').click()};
+/* küldetés */
+$('questTxt').textContent=QUESTS[qIndex(today)];
+$('questBtn').onclick=()=>{if(S.quests[today])return;S.quests[today]=1;save('Küldetés teljesítve! +10 XP',true)};
+/* napló */
+let F={used:null,n:1,trig:[]};
+$('day').innerHTML=[...Array(7)].map((_,i)=>{const d=ago(i);return `<option value="${dk(d)}">${i===0?'Ma':i===1?'Tegnap':d.toLocaleDateString('hu-HU',{weekday:'long'})}, ${d.toLocaleDateString('hu-HU',{month:'short',day:'numeric'})}</option>`}).join('');
+$('trig').innerHTML=TRIG.map(t=>`<button class="chip" data-t="${t}">${t}</button>`).join('');
+function loadDay(){const e=S.log[$('day').value];
+  F=e?{used:e.n>0,n:Math.max(1,e.n),trig:[...(e.trig||[])]}:{used:null,n:1,trig:[]};
+  $('note').value=e?e.note||'':'';$('dayState').textContent=e?'Már beírva, módosíthatod.':'';$('delDay').hidden=!e;paintForm()}
+function paintForm(){$('no').classList.toggle('on',F.used===false);$('yes').classList.toggle('on',F.used===true);
+  $('usedBox').hidden=F.used!==true;$('n').textContent=F.n;
+  document.querySelectorAll('#trig .chip').forEach(c=>c.classList.toggle('on',F.trig.includes(c.dataset.t)))}
+$('day').onchange=loadDay;
+$('no').onclick=()=>{F.used=false;paintForm()};$('yes').onclick=()=>{F.used=true;paintForm()};
+$('minus').onclick=()=>{F.n=Math.max(1,F.n-1);paintForm()};$('plus').onclick=()=>{F.n=Math.min(30,F.n+1);paintForm()};
+$('trig').onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;F.trig=F.trig.includes(t)?F.trig.filter(x=>x!==t):[...F.trig,t];paintForm()};
+$('saveDay').onclick=()=>{if(F.used===null){toast('Válaszd ki, használtál-e aznap.');return}
+  S.log[$('day').value]={n:F.used?F.n:0,trig:F.used?F.trig:[],note:$('note').value.trim()};
+  save(F.used?'Beírva. Az őszinteség is XP-t ér!':'Tiszta nap! Pötty örül. 🌱',!F.used);loadDay()};
+$('delDay').onclick=()=>{delete S.log[$('day').value];save('Bejegyzés törölve');loadDay()};
+/* sóvárgás-játék */
+let ii=Math.floor(Math.random()*IDEAS.length),left=600,tm=null,sp=null,pops=0;
+const showIdea=()=>{const pool=[...Object.values(S.plans).map(p=>'A te B-terved: '+p),...IDEAS.map(x=>'Ötlet: '+x)];$('idea').textContent=pool[ii%pool.length]};
+const tick=()=>{$('clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};
+function spawn(){const a=$('arena'),b=document.createElement('button'),z=36+Math.random()*36;
+  b.className='bub';b.setAttribute('aria-label','Buborék');b.style.width=b.style.height=z+'px';
+  b.style.left=Math.random()*(a.clientWidth-z)+'px';b.style.top=(a.clientHeight-z/2)+'px';
+  b.onclick=()=>{if(b.classList.contains('pop'))return;b.classList.add('pop');pops++;$('popN').textContent='Pukk: '+pops;try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}setTimeout(()=>b.remove(),260)};
+  b.addEventListener('animationend',e=>{if(e.animationName==='rise')b.remove()});a.appendChild(b)}
+function stopT(){clearInterval(tm);clearInterval(sp);tm=sp=null;left=600;tick();$('startT').textContent='Indítás'}
+$('startT').onclick=()=>{if(tm){stopT();return}$('startT').textContent='Leállítás';spawn();
+  sp=setInterval(spawn,650);
+  tm=setInterval(()=>{left--;tick();if(left<=0){stopT();$('startT').textContent='Újra';toast('Letelt a 10 perc! Hogy vagy most?')}},1000)};
+$('nextIdea').onclick=()=>{ii++;showIdea()};
+$('won').onclick=()=>{S.crav.won++;S.pops+=pops;pops=0;$('popN').textContent='';stopT();save('Kibírtad! +15 XP 💪',true)};
+$('lost').onclick=()=>{S.crav.lost++;S.pops+=pops;pops=0;$('popN').textContent='';stopT();save('Rendben. Írd be a naplóba is, az is számít.')};
+/* beállítások */
+document.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{S.settings.goal=b.dataset.goal;paintSet()});
+function paintSet(){document.querySelectorAll('[data-goal]').forEach(b=>b.classList.toggle('on',b.dataset.goal===S.settings.goal));
+  $('goalTxt').textContent=S.settings.goal==='quit'?'Cél: heti 0 alkalom.':`Cél: legfeljebb heti ${target()} alkalom (a kiindulás 10%-a).`}
+$('saveSet').onclick=()=>{const b=parseInt($('base').value,10),c=parseFloat($('cost').value);
+  if(b>0)S.settings.baseline=b;if(c>=0)S.settings.cost=c;save('Beállítások elmentve')};
+/* export / import */
+$('expBtn').onclick=async()=>{const t=JSON.stringify(S);$('io').value=t;try{await navigator.clipboard.writeText(t);toast('Kimásolva a vágólapra 📋')}catch(e){$('io').select();toast('Jelöld ki és másold ki a szöveget')}};
+let impArm=false;
+$('impBtn').onclick=()=>{let d;try{d=JSON.parse($('io').value.trim())}catch(e){toast('Ez nem érvényes exportált adat.');return}
+  if(!d||typeof d!=='object'||typeof d.log!=='object'){toast('Ez nem érvényes exportált adat.');return}
+  if(!impArm){impArm=true;$('impBtn').textContent='Biztos? Felülírja a mostanit';setTimeout(()=>{impArm=false;$('impBtn').textContent='Importálás'},5000);return}
+  impArm=false;$('impBtn').textContent='Importálás';S=d;norm();fillPlans();$('gName').value=S.goalName;$('gAmt').value=S.goalAmt||'';
+  REMS.forEach(([k])=>{$('rc-'+k).checked=S.rem[k].on;$('rt-'+k).value=S.rem[k].t});save('Adatok áthozva! 🎉',true);loadDay()};
+/* megjelenítés */
+function render(){
+  const C=calc(),e=S.log[today];if(!SKINS[S.skin]||!SKINS[S.skin][5](C))S.skin=0;paintQuick(e);
+  const mood=C.st===0?'egg':!e?'curious':e.n===0?'happy':'calm';
+  $('pet').innerHTML=svg(C.st,mood==='egg'?'curious':mood);$('say').textContent=pick(SAY[mood]);
+  $('lvlName').textContent=NAMES[C.st]+' · '+(C.st+1)+'. szint';
+  const nx=LV[C.st+1];$('xpFill').style.width=(nx?((C.xp-LV[C.st])/(nx-LV[C.st])*100):100)+'%';
+  $('xpTxt').textContent=nx?`${C.xp} XP · még ${nx-C.xp} XP a következő szintig`:`${C.xp} XP · elérted a legmagasabb szintet!`;
+  $('streak').textContent=C.cur;$('best').textContent=C.best;$('sav').textContent='€'+Math.round(savedEur());
+  $('grid').innerHTML=[...Array(28)].map((_,k)=>{const d=ago(27-k),x=S.log[dk(d)];
+    const cl=!x?'':x.n===0?'z':x.n<=dayLim()?'l':'h';
+    return `<div class="d ${cl} ${k===27?'t':''}">${x&&x.n===0?'✓':d.getDate()}</div>`}).join('');
+  let wk=0,wl=0;for(let j=0;j<7;j++){const x=S.log[dk(ago(j))];if(x){wk+=x.n;wl++}}
+  $('wk').textContent=wl?wk:'–';const exp=S.settings.baseline*wl/7;
+  $('red').textContent=wl&&exp?Math.max(0,Math.round((1-wk/exp)*100))+'%':'–';$('cnt').textContent=C.clean;
+  const qd=!!S.quests[today];$('questBtn').textContent=qd?'✓ Kész, szép munka!':'Teljesítettem!';$('questBtn').classList.toggle('done',qd);
+  const trigDays=C.keys.filter(k=>(S.log[k].trig||[]).length).length;
+  const wkend=C.keys.some(k=>pd(k).getDay()===6&&S.log[k].n===0&&S.log[nextK(k)]&&S.log[nextK(k)].n===0);
+  const B=[['🌱','Első tiszta nap','1 tiszta nap',C.clean>=1],['🔥','Lángra kapott','3 napos sorozat',C.best>=3],['⭐','Egy hét','7 napos sorozat',C.best>=7],['🚀','Két hét','14 napos sorozat',C.best>=14],['👑','Egy hónap','30 napos sorozat',C.best>=30],['💪','Hullámlovas','1 legyőzött sóvárgás',S.crav.won>=1],['🌊','Sóvárgás-mester','10 legyőzött sóvárgás',S.crav.won>=10],['📓','Őszinte napló','7 beírt nap',C.keys.length>=7],['🎉','Hétvégi hős','tiszta szombat és vasárnap',wkend],['🔍','Kiváltó-detektív','5 napon jelölt ok',trigDays>=5],['🎯','Küldetés-vadász','5 teljesített küldetés',Object.keys(S.quests).length>=5],['🫧','Buborék-bajnok','100 pukkasztás',S.pops>=100]];
+  $('badges').innerHTML=B.map(b=>`<div class="bd ${b[3]?'on':'off'}"><span class="ic">${b[0]}</span><b>${b[1]}</b><small>${b[2]}</small></div>`).join('');
+  $('bdN').textContent=`(${B.filter(b=>b[3]).length}/${B.length})`;
+  const cnt={};C.keys.forEach(k=>(S.log[k].trig||[]).forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  const arr=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),mx=arr.length?arr[0][1]:1;
+  $('bars').innerHTML=arr.length?arr.map(([t,v])=>`<div class="bar"><span>${t}</span><div><i style="width:${v/mx*100}%"></i></div><span>${v}</span></div>`).join(''):'<p class="mut">Még nincs adat. Ha beírsz egy használatos napot, jelöld meg, mi váltotta ki.</p>';
+  const w=S.crav.won,l=S.crav.lost;$('cravTxt').textContent=w+l?`Eddig ${w} sóvárgást vészeltél át, ${l} alkalommal nem sikerült.`:'';
+  $('base').value=S.settings.baseline;$('cost').value=S.settings.cost;paintSet();paintWeeks();paintSkins(C);paintMood();paintBoxes(C);paintGoal();paintInsights(C,arr)}
+showIdea();tick();loadDay();render();
+try{const seen=+(localStorage.getItem('tn-seen')||0),st=calc().st;if(st>seen)levelUp(st)}catch(e){}
+setTimeout(scheduleAll,1500);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(dk(new Date())!==today)location.reload();else scheduleAll()}});
+}
+</script>
+</body>
+</html>
