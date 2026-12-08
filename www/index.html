@@ -100,6 +100,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:14;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px #0000001a}
 .nav button{background:none;border:0;color:var(--mut);font:inherit;font-size:12px;font-weight:700;padding:8px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px;cursor:pointer}
 .nav button span{font-size:22px;filter:grayscale(1);opacity:.6;transition:transform .15s}.nav button.on{color:light-dark(#0f3f3b,#7fd8c0)}.nav button.on span{filter:none;opacity:1;transform:scale(1.15)}
+.upd{background:linear-gradient(135deg,#d6f6ec,#fff3d6);color:#0e3a36;border:0}.upd .mut{color:#2c5a52}
 .mini{display:grid;gap:8px}.mini[hidden]{display:none}.mini .gbar{margin:0}
 main.band{padding-bottom:160px}
 </style>
@@ -120,6 +121,7 @@ main.band{padding-bottom:160px}
   </div>
 </div></section>
 <main class="band"><div class="wrap">
+<section class="card upd" id="updBanner" hidden><h2 id="updBT"></h2><p class="mut" id="updNotes"></p><button class="btn pri" id="updGo">Letöltés és telepítés</button></section>
 <section class="card">
   <h2>Mai nap</h2>
   <div class="qrow"><button class="btn pri qbig" id="q1">+1 joint</button><button class="btn qbig" id="qClean">🌱 Ma tiszta nap</button></div>
@@ -262,6 +264,13 @@ main.band{padding-bottom:160px}
   <div id="rems"></div>
   <div class="row" style="margin-top:14px"><button class="btn pri" id="saveRem">Emlékeztetők mentése</button><button class="btn" id="testRem">Próbaértesítés</button></div>
   <p class="mut" id="remState"></p>
+</section>
+<section class="card">
+  <h2>Frissítések</h2>
+  <p id="verTxt" style="font-weight:700;margin:0 0 10px"></p>
+  <div class="row"><button class="btn pri" id="updBtn">Frissítés keresése</button><button class="btn" id="updDl" hidden>Letöltés és telepítés</button></div>
+  <p class="mut" id="updState"></p>
+  <p class="mut">Az alkalmazás indításkor magától is megnézi, van-e újabb változat. Telepítéskor az adataid megmaradnak.</p>
 </section>
 <section class="card">
   <h2>Adatok mentése és áthozása</h2>
@@ -461,6 +470,22 @@ $('nav').onclick=ev=>{const b=ev.target.closest('button');if(b)go(b.dataset.go)}
 $('gearBtn').onclick=()=>go(cur==='beall'?'ma':'beall');
 const AP=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;
 if(AP)try{AP.addListener('backButton',()=>{if(!$('sos').hidden){sosClose();return}if(!$('lvUp').hidden){$('lvUp').hidden=true;return}if(cur!=='ma')go('ma');else AP.exitApp()})}catch(e){}
+/* frissítések */
+const REPO='StraKiki/tisztabb-napok';let upd=null;
+async function myVer(){try{return AP?(await AP.getInfo()).version:null}catch(e){return null}}
+const vnum=v=>String(v||'').replace(/^v/,'').split('.').map(x=>parseInt(x,10)||0);
+const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
+function showUpd(){$('updBanner').hidden=false;$('updBT').textContent='🎉 Új változat érhető el: '+upd.v;$('updNotes').textContent=upd.notes;
+  $('updState').textContent='Új változat: '+upd.v+(upd.notes?'. '+upd.notes:'');$('updDl').hidden=false}
+async function checkUpd(manual){const mine=await myVer();$('verTxt').textContent='Jelenlegi változat: '+(mine||'böngészős előnézet');
+  if(manual)$('updState').textContent='Keresés…';
+  try{const r=await fetch('https://api.github.com/repos/'+REPO+'/releases/latest',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();const a=(j.assets||[]).find(x=>/\.apk$/.test(x.name));
+    if(a&&mine&&newer(j.tag_name,mine)){upd={v:String(j.tag_name).replace(/^v/,''),url:a.browser_download_url,notes:String(j.body||'').split('\n')[0]};showUpd()}
+    else{upd=null;$('updBanner').hidden=true;$('updDl').hidden=true;if(manual)$('updState').textContent=mine?'A legfrissebb változatot használod. ✓':'Frissítést csak a telefonos alkalmazás tud keresni.'}}
+  catch(e){if(manual)$('updState').textContent='Nem sikerült ellenőrizni. Van internet? ('+e.message+')'}}
+function dl(){if(!upd||!/^https:\/\/github\.com\//.test(upd.url))return;toast('Letöltés indul… Utána koppints a letöltött fájlra a telepítéshez.');setTimeout(()=>{location.href=upd.url},700)}
+$('updBtn').onclick=()=>checkUpd(true);$('updDl').onclick=dl;$('updGo').onclick=dl;
 /* küldetés */
 $('questTxt').textContent=QUESTS[qIndex(today)];
 $('questBtn').onclick=()=>{if(S.quests[today])return;S.quests[today]=1;save('Küldetés teljesítve! +10 XP',true)};
@@ -540,7 +565,7 @@ function render(){
   $('base').value=S.settings.baseline;$('cost').value=S.settings.cost;paintSet();paintWeeks();paintSkins(C);paintMood();paintBoxes(C);paintGoal();paintInsights(C,arr)}
 showIdea();tick();loadDay();render();
 try{const seen=+(localStorage.getItem('tn-seen')||0),st=calc().st;if(st>seen)levelUp(st)}catch(e){}
-setTimeout(scheduleAll,1500);
+setTimeout(scheduleAll,1500);setTimeout(()=>checkUpd(false),2500);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(dk(new Date())!==today)location.reload();else scheduleAll()}});
 }
 </script>
