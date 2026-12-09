@@ -69,7 +69,7 @@ textarea{width:100%;min-height:60px;border-radius:12px;border:1px solid var(--li
 .rr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);text-align:left}.rr small{font-size:13px;margin-left:4px}
 .gcv{width:100%;height:340px;border-radius:18px;touch-action:none;display:block;background:#123f3b}
 .whack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:330px;margin:0 auto}.whack button{aspect-ratio:1;border-radius:20px;border:2px dashed var(--line);background:var(--bg);font-size:40px;cursor:pointer;padding:0;line-height:1}
-.whack button.up{animation:popup .15s ease-out;border-style:solid;border-color:var(--acc)}@keyframes popup{from{transform:scale(.4)}}
+.whack button.up{animation:popup .15s ease-out;border-style:solid;border-color:var(--acc)}.whack button.down{opacity:.45;transform:scale(.85);transition:opacity .3s,transform .3s}.whack button,.simon button,.bub,.mc{touch-action:manipulation;user-select:none;-webkit-user-select:none}@keyframes popup{from{transform:scale(.4)}}
 .wbar{height:10px;border-radius:5px;background:var(--line);margin:12px 0;overflow:hidden}.wbar i{display:block;height:100%;width:100%;background:var(--acc);transition:width .1s linear}
 .simon{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:290px;margin:0 auto}.simon button{aspect-ratio:1;border:0;border-radius:26px;opacity:.4;transition:opacity .1s,transform .1s;cursor:pointer}.simon button.lit{opacity:1;transform:scale(1.05)}
 .tools button.lock{opacity:.55}
@@ -724,7 +724,7 @@ $('won').onclick=()=>urgeDone(true);$('lost').onclick=()=>urgeDone(false);
 function spawn(){const a=$('arena');if(!a.offsetWidth)return;const b=document.createElement('button'),z=36+Math.random()*36;
   b.className='bub';b.setAttribute('aria-label','Buborék');b.style.width=b.style.height=z+'px';
   b.style.left=Math.random()*(a.clientWidth-z)+'px';b.style.top=(a.clientHeight-z/2)+'px';
-  b.onclick=()=>{if(b.classList.contains('pop'))return;b.classList.add('pop');snd('pop');pops++;$('popN').textContent='Pukk: '+pops;vib(12);setTimeout(()=>b.remove(),260)};
+  b.onpointerdown=e=>{e.preventDefault();if(b.classList.contains('pop'))return;b.classList.add('pop');snd('pop');pops++;$('popN').textContent='Pukk: '+pops;vib(12);setTimeout(()=>b.remove(),260)};
   b.addEventListener('animationend',e=>{if(e.animationName==='rise')b.remove()});a.appendChild(b)}
 $('tools').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const t=b.dataset.tool;if(b.dataset.g&&!gameOpen(t)){const g=GAMES.find(x=>x[0]===t);toast(`🔒 ${g[2]}: ${g[4]} után nyílik meg.`);return}stopGames();
   document.querySelectorAll('#tools button').forEach(x=>x.classList.toggle('on',x===b));
@@ -1083,12 +1083,12 @@ let wh=null;
 $('whack').innerHTML=[...Array(9)].map((_,i)=>`<button data-w="${i}" aria-label="Lyuk ${i+1}"></button>`).join('');
 function stopWhack(){if(!wh)return;clearInterval(wh.iv);clearTimeout(wh.sp);wh.cells.forEach(c=>clearTimeout(c.to));wh=null;document.querySelectorAll('#whack button').forEach(b=>{b.textContent='';b.className=''});$('whGo').textContent='Indítás';$('whBar').style.width='100%'}
 function whSpawn(){if(!wh)return;const free=wh.cells.map((c,i)=>c.e?-1:i).filter(i=>i>=0);if(free.length){const i=pick(free),c=wh.cells[i],b=$('whack').children[i];c.e=Math.random()<.15?'🍓':'👾';b.textContent=c.e;b.className='up';
-    const ttl=Math.max(520,1000-(Date.now()-wh.t0)/40);c.to=setTimeout(()=>{c.e=null;b.textContent='';b.className=''},ttl)}
-  wh.sp=setTimeout(whSpawn,Math.max(330,700-(Date.now()-wh.t0)/60))}
+    const ttl=Math.max(850,1300-(Date.now()-wh.t0)/45);c.to=setTimeout(()=>{if(!c.e)return;b.className='down';c.to=setTimeout(()=>{c.e=null;b.textContent='';b.className=''},350)},ttl)}
+  wh.sp=setTimeout(whSpawn,Math.max(420,760-(Date.now()-wh.t0)/60))}
 $('whGo').onclick=()=>{if(wh){stopWhack();return}wh={score:0,t0:Date.now(),cells:[...Array(9)].map(()=>({e:null,to:0}))};$('whGo').textContent='Leállítás';$('whTxt').textContent='Pont: 0';whSpawn();
   wh.iv=setInterval(()=>{const left=1-(Date.now()-wh.t0)/30000;$('whBar').style.width=Math.max(0,left*100)+'%';if(left<=0){const s=wh.score;stopWhack();gameOver('whack',s,'whTxt')}},100)};
-$('whack').onclick=ev=>{const b=ev.target.closest('[data-w]');if(!b||!wh)return;const c=wh.cells[+b.dataset.w];if(!c.e)return;wh.score+=c.e==='🍓'?3:1;clearTimeout(c.to);c.e=null;b.textContent='💥';b.className='hit';snd('pop');vib(12);
-  setTimeout(()=>{if(b.className==='hit'){b.textContent='';b.className=''}},180);$('whTxt').textContent='Pont: '+wh.score};
+$('whack').addEventListener('pointerdown',ev=>{ev.preventDefault();const b=ev.target.closest('[data-w]');if(!b||!wh)return;const c=wh.cells[+b.dataset.w];if(!c.e)return;wh.score+=c.e==='🍓'?3:1;clearTimeout(c.to);c.e=null;b.textContent='💥';b.className='hit';snd('pop');vib(12);
+  setTimeout(()=>{if(b.className==='hit'){b.textContent='';b.className=''}},180);$('whTxt').textContent='Pont: '+wh.score});
 /* Sorrend */
 const SF=[392,494,587,698];let sm=null;
 function smLight(i,d){const b=$('simon').children[i];b.classList.add('lit');note(SF[i],d/1000);setTimeout(()=>b.classList.remove('lit'),d*.8)}
@@ -1096,9 +1096,9 @@ function stopSimon(){if(sm)sm.tm.forEach(clearTimeout);sm=null;$('simonGo').text
 function smNext(){sm.seq.push(Math.floor(Math.random()*4));sm.pos=0;sm.ok=false;$('simonTxt').textContent=`${sm.seq.length}. szint · figyelj!`;const sp=Math.max(300,620-sm.seq.length*25);
   sm.seq.forEach((s,i)=>sm.tm.push(setTimeout(()=>smLight(s,sp),500+i*sp)));sm.tm.push(setTimeout(()=>{if(sm){sm.ok=true;$('simonTxt').textContent=`${sm.seq.length}. szint · most te jössz!`}},500+sm.seq.length*sp))}
 $('simonGo').onclick=()=>{if(sm){stopSimon();$('simonTxt').textContent='';return}sm={seq:[],pos:0,ok:false,tm:[]};$('simonGo').textContent='Leállítás';smNext()};
-$('simon').onclick=ev=>{const b=ev.target.closest('[data-s]');if(!b||!sm||!sm.ok)return;const i=+b.dataset.s;smLight(i,260);vib(10);
+$('simon').addEventListener('pointerdown',ev=>{ev.preventDefault();const b=ev.target.closest('[data-s]');if(!b||!sm||!sm.ok)return;const i=+b.dataset.s;smLight(i,260);vib(10);
   if(i===sm.seq[sm.pos]){sm.pos++;if(sm.pos===sm.seq.length){sm.ok=false;sm.tm.push(setTimeout(()=>sm&&smNext(),700))}}
-  else{const lvl=sm.seq.length-1;stopSimon();note(130,.4);vib(120);$('simonGo').textContent='Újra';gameOver('simon',lvl,'simonTxt');$('simonTxt').textContent='Hiba! Elért szint: '+lvl+'. '+$('simonTxt').textContent}};
+  else{const lvl=sm.seq.length-1;stopSimon();note(130,.4);vib(120);$('simonGo').textContent='Újra';gameOver('simon',lvl,'simonTxt');$('simonTxt').textContent='Hiba! Elért szint: '+lvl+'. '+$('simonTxt').textContent}});
 /* Zen rajz */
 let zd=null;
 function drawInit(){if(zd)return;const c=fitCv($('dcv'));c.x.fillStyle='#0b1e1c';c.x.fillRect(0,0,c.w,c.h);zd={...c,down:false,lx:0,ly:0,hue:160,run:true};
