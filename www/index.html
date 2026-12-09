@@ -73,6 +73,8 @@ textarea{width:100%;min-height:60px;border-radius:12px;border:1px solid var(--li
 .wbar{height:10px;border-radius:5px;background:var(--line);margin:12px 0;overflow:hidden}.wbar i{display:block;height:100%;width:100%;background:var(--acc);transition:width .1s linear}
 .simon{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:290px;margin:0 auto}.simon button{aspect-ratio:1;border:0;border-radius:26px;opacity:.4;transition:opacity .1s,transform .1s;cursor:pointer}.simon button.lit{opacity:1;transform:scale(1.05)}
 .tools button.lock{opacity:.55}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;margin-bottom:14px}
+.seg button{border:0;background:none;padding:10px 4px;border-radius:12px;font:inherit;font-size:14px;font-weight:700;color:var(--mut);cursor:pointer}.seg button.on{background:var(--teal);color:#fff}
 </style>
 </head>
 <body>
@@ -139,7 +141,7 @@ textarea{width:100%;min-height:60px;border-radius:12px;border:1px solid var(--li
   <p class="mut" id="qInfo" style="margin:10px 0 0"></p>
   <div id="qTrig" hidden><p style="font-weight:700;margin:14px 0 8px">Mi váltotta ki?</p><div class="chips" id="qChips"></div><p id="qPlan" class="plan" hidden></p>
   <div class="row" style="margin-top:12px"><button class="btn pri" id="qDone">Kész</button><button class="btn" id="qUndo">Visszavonás</button></div></div>
-  <div class="row" style="margin-top:14px;justify-content:space-between"><div class="mrow" id="moods" aria-label="Hogy vagy ma?"></div><button class="btn sm" id="qNote">📝 Jegyzet</button></div>
+  <p class="mut" style="margin:14px 0 6px">Hogy vagy ma?</p><div class="row" style="justify-content:space-between"><div class="mrow" id="moods" aria-label="Hogy vagy ma?"></div><button class="btn sm" id="qNote">📝 Jegyzet</button></div>
 </section>
 <section class="card lesc" id="repCard" hidden><b style="display:block;margin-bottom:2px">📬 Elkészült a heti jelentésed</b><span class="mut">Pötty összefoglalta, hogy ment a heted.</span><div style="margin-top:10px"><button class="btn sm pri" id="repOpen">Megnézem</button></div></section>
 <section class="card lesc" id="maLesson" hidden><b style="display:block;margin-bottom:2px">🧭 <span id="maLessonT"></span></b><span class="mut" id="maLessonS"></span><div style="margin-top:10px"><button class="btn sm pri" id="maLessonBtn">Megnyitom</button></div></section>
@@ -207,14 +209,17 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <div class="tab" data-tab="sovargas" hidden><main class="band"><div class="wrap">
 <section class="card surf">
   <h2>Hullámlovaglás</h2>
-  <p class="mut" style="margin:0">A sóvárgás olyan, mint egy hullám: megemelkedik, aztán 10–20 perc alatt lecsillapodik. Mérd meg, és figyeld, ahogy elmúlik.</p>
-  <div class="rng"><span>Most mennyire erős?</span></div>
+  <p class="mut" style="margin:0">A sóvárgás hullámként jön, és általában 10–20 perc alatt elmúlik.</p>
+  <div class="rng"><span><b>1.</b> Most mennyire erős?</span></div>
   <div class="rng" style="margin-top:0"><input type="range" min="1" max="10" value="6" id="urge" aria-label="Sóvárgás erőssége 1-től 10-ig"><b id="urgeV">6</b></div>
+  <p style="margin:4px 0 8px"><b>2.</b> Indítsd az órát, és lent válassz valamit, amivel kitöltöd az időt.</p>
   <div class="row" style="justify-content:space-between"><span class="clk" id="clock">10:00</span><button class="btn pri" id="startT">Indítás</button></div>
-  <div class="row" style="margin-top:12px"><button class="btn" id="won">💪 Elmúlt (+15 XP)</button><button class="btn" id="lost">Most nem sikerült</button></div>
+  <div id="surfEnd" hidden><p style="margin:14px 0 8px"><b>3.</b> Állítsd be fent, most mennyire erős, és jelöld:</p>
+  <div class="row"><button class="btn" id="won">💪 Elmúlt (+15 XP)</button><button class="btn" id="lost">Most nem sikerült</button></div></div>
   <p class="mut" id="cravTxt" style="margin:10px 0 0"></p>
 </section>
 <section class="card">
+  <h2 style="font-size:19px">Mivel töltöd ki az időt?</h2>
   <div class="tools" id="tools">
     <button data-tool="bub" class="on"><span>🫧</span>Buborék</button>
     <button data-tool="breath"><span>🌬️</span>Légzés</button>
@@ -250,11 +255,10 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
   <p class="idea" id="idea"></p>
   <button class="btn sm" id="nextIdea">Másik ötlet</button>
 </section>
-<section class="card">
-  <h2>B-terveim</h2>
-  <p class="mut">Mit csinálsz inkább, amikor ez jön? Pötty emlékeztet rá, és az értesítésekben is felbukkan.</p>
+<section class="card"><details id="planBox" style="border:0;padding:0"><summary><h2 style="display:inline;font-size:21px">🛟 B-terveim</h2> <span class="mut" id="planCnt"></span></summary>
+  <p class="mut">Mit csinálsz inkább, amikor ez jön?</p>
   <div id="plans"></div>
-  <button class="btn pri" id="savePlans" style="margin-top:16px">B-tervek mentése</button>
+  <button class="btn pri" id="savePlans" style="margin-top:16px">B-tervek mentése</button></details>
 </section>
 <section class="card">
   <h2>Tudnivalók</h2>
@@ -274,7 +278,8 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <!-- ===================== PROGRAM ===================== -->
 <div class="tab" data-tab="prog" hidden><main class="band"><div class="wrap">
 <section class="card"><h2>14 napos program</h2>
-  <p class="mut">A kannabiszhasználat csökkentésében a legtöbb bizonyíték a kognitív viselkedésterápia (CBT) és a motivációs megközelítés (MET) együttes alkalmazására van, jutalmazással kiegészítve. Ez a program ezek elemeiből és a visszaesés-megelőzés eszközeiből épül fel: naponta egy rövid, kb. 5 perces lecke.</p>
+  <p class="mut" style="margin:0">Naponta egy kb. 5 perces lecke, bizonyítottan működő módszerekből.</p>
+  <details style="border:0;padding:6px 0 0"><summary class="mut" style="font-weight:600">Miért ezek a módszerek?</summary><p class="mut">A kannabiszhasználat csökkentésében a legtöbb bizonyíték a kognitív viselkedésterápia (CBT) és a motivációs megközelítés (MET) együttes alkalmazására van, jutalmazással kiegészítve. A program ezekből és a visszaesés-megelőzés eszközeiből épül fel.</p></details>
   <div class="gbar"><i id="progFill"></i></div><b id="progTxt"></b></section>
 <section class="card" style="padding:6px 16px"><div id="lessons"></div></section>
 <section class="card"><h2>A saját eszköztáram</h2><div id="kit"></div></section>
@@ -351,39 +356,40 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 @keyframes shake{20%{transform:rotate(-14deg)}40%{transform:rotate(14deg) scale(1.15)}60%{transform:rotate(-10deg)}80%{transform:rotate(8deg) scale(1.2)}}
 </style>
 <div class="tab" data-tab="potty" hidden><main class="band"><div class="wrap">
-<section class="card">
+<div class="seg" id="pseg"><button data-ps="pet" class="on">🐣 Pötty</button><button data-ps="games">🎮 Játékok</button><button data-ps="badges">🏅 Kitűzők</button></div>
+<section class="card" data-psec="pet">
   <h2>Pötty kedve</h2>
   <p id="kedvBig" style="font-size:28px;margin:0 0 6px"></p>
-  <p class="mut" style="margin:0">A kedve az elmúlt 3 napodtól függ: a tiszta napok és a kereten belüli napok emelik, és az is, ha ma megetetted. Jutalomfalatot (🍓) minden tiszta nap, legyőzött sóvárgás, teljesített küldetés és program-lecke után kapsz.</p>
+  <p class="mut" style="margin:0">A tiszta napoktól és az etetéstől lesz jobb kedve. 🍓 jár minden tiszta napért, legyőzött hullámért, küldetésért és leckéért.</p>
 </section>
-<section class="card">
+<section class="card" data-psec="pet">
   <h2>Testreszabás</h2>
   <label class="l" for="petName">Név</label>
   <div class="row"><input class="pin" id="petName" maxlength="16" style="flex:1" aria-label="A lényed neve"><button class="btn pri" id="nameSave">Mentés</button></div>
   <label class="l">Minta</label><div class="skins" id="pats"></div>
   <label class="swr" style="margin-top:10px"><input type="checkbox" id="soundOn"><span><b>Hangok</b><br><span class="mut">Halk hangok a buborékoknál, simogatásnál, etetésnél és ünneplésnél.</span></span></label>
 </section>
-<section class="card">
+<section class="card" data-psec="games">
   <h2>🎮 Játékterem</h2>
-  <p class="mut">Jutalomjátékok, amik a haladásoddal nyílnak meg. Sóvárgáskor is remek figyelemelterelők.</p>
+  <p class="mut">A haladásoddal nyílnak meg. A Sóvárgás fülön is elérhetők.</p>
   <div class="skins" id="groom"></div>
 </section>
-<section class="card">
+<section class="card" data-psec="pet">
   <h2>Ajándékdobozok</h2>
-  <p class="mut">Minden 3. tiszta nap, 5. legyőzött sóvárgás és 4. küldetés után kapsz egy dobozt, benne egy kiegészítővel.</p>
+  <p class="mut">3 tiszta naponként, 5 legyőzött hullámonként és 4 küldetésenként jár egy.</p>
   <div class="boxrow"><div class="gift" id="gift">🎁</div><div><b id="boxN">0 bontatlan doboz</b><div style="margin-top:8px"><button class="btn pri" id="openBox">Kibontás</button></div></div></div>
   <p id="boxRes" class="plan" hidden></p>
   <div class="accs" id="accs"></div>
 </section>
-<section class="card">
+<section class="card" data-psec="pet">
   <h2>Színek</h2>
   <div class="skins" id="skins"></div>
 </section>
-<section class="card">
+<section class="card" data-psec="badges">
   <h2>Kitűzők <span class="mut" id="bdN"></span></h2>
   <div class="badges" id="badges"></div>
 </section>
-<section class="card">
+<section class="card" data-psec="badges">
   <h2>Hogyan kapsz XP-t?</h2>
   <p>Tiszta nap: 20 XP, és a sorozat minden napja +2 bónuszt ad (legfeljebb +20). Kereten belüli nap: 8 XP. A keret feletti, de őszintén beírt nap: 3 XP. Legyőzött sóvárgás: 15 XP. Küldetés: 10 XP. Program-lecke: 10 XP. Hangulat: 3 XP.</p>
   <p class="mut">Szintek: Tojás → Pötyi-bébi (60) → Kis Pötty (160) → Pötty (320) → Szárnyas Pötty (560) → Pötty király (900) → Legendás Pötty (1400).</p>
@@ -417,12 +423,6 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
   <p class="mut" id="remState"></p>
 </section>
 <section class="card">
-  <h2>Frissítések</h2>
-  <p id="verTxt" style="font-weight:700;margin:0 0 10px"></p>
-  <div class="row"><button class="btn pri" id="updBtn">Frissítés keresése</button><button class="btn" id="updDl" hidden>Letöltés és telepítés</button></div>
-  <p class="mut" id="updState"></p>
-</section>
-<section class="card">
   <h2>Adatvédelem</h2>
   <p id="pinTxt" style="margin:0 0 10px"></p>
   <div class="row"><button class="btn pri" id="pinSet">PIN beállítása</button><button class="btn" id="pinOff" hidden>PIN kikapcsolása</button></div>
@@ -433,11 +433,16 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
   <p class="mut" id="bkTxt"></p>
   <div class="row"><button class="btn pri" id="bkFile">Mentés fájlba</button><button class="btn" id="bkLoad">Visszatöltés fájlból</button><input type="file" id="bkInput" accept=".json,application/json,text/plain" hidden></div>
 </section>
-<section class="card">
-  <h2>Adatok áthozása szövegként</h2>
-  <p class="mut">A Claude-os változatból vagy egy másik telefonról: illeszd be az exportált szöveget, és nyomd meg kétszer az Importálás gombot.</p>
+<section class="card" style="padding-top:6px;padding-bottom:6px"><details style="border:0"><summary>Áthozás szövegként</summary>
+  <p class="mut">Illeszd be az exportált szöveget, és nyomd meg kétszer az Importálás gombot.</p>
   <textarea id="io" placeholder="Ide illeszd be az exportált adatokat…" style="min-height:100px;font-size:13px"></textarea>
-  <div class="row" style="margin-top:10px"><button class="btn" id="expBtn">Exportálás</button><button class="btn" id="impBtn">Importálás</button></div>
+  <div class="row" style="margin:10px 0 6px"><button class="btn" id="expBtn">Exportálás</button><button class="btn" id="impBtn">Importálás</button></div></details>
+</section>
+<section class="card">
+  <h2>Frissítések</h2>
+  <p id="verTxt" style="font-weight:700;margin:0 0 10px"></p>
+  <div class="row"><button class="btn pri" id="updBtn">Frissítés keresése</button><button class="btn" id="updDl" hidden>Letöltés és telepítés</button></div>
+  <p class="mut" id="updState"></p>
 </section>
 <section class="card">
   <h2>Névjegy</h2>
@@ -714,11 +719,11 @@ let left=600,tm=null,sp=null,pops=0,startA=null;
 $('urge').oninput=()=>{$('urgeV').textContent=$('urge').value};
 const tick=()=>{$('clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};
 function stopT(){clearInterval(tm);clearInterval(sp);tm=sp=null;left=600;tick();$('startT').textContent='Indítás';$('arenaHint').hidden=false}
-function startT(){if(tm)return;startA=+$('urge').value;$('startT').textContent='Leállítás';$('arenaHint').hidden=true;spawn();sp=setInterval(spawn,650);
+function startT(){if(tm)return;startA=+$('urge').value;$('surfEnd').hidden=false;$('startT').textContent='Leállítás';$('arenaHint').hidden=true;spawn();sp=setInterval(spawn,650);
   tm=setInterval(()=>{left--;tick();if(left===300)toast('Félúton vagy! Hogy áll a hullám? Állítsd a csúszkát.');if(left<=0){stopT();$('startT').textContent='Újra';vib([60,80,60]);toast('Letelt a 10 perc! Állítsd be, most mennyire erős, és nyomd meg az „Elmúlt” gombot.')}},1000)}
 $('startT').onclick=()=>{if(tm)stopT();else startT()};
 function urgeDone(ok){const b=+$('urge').value,a=startA!=null?startA:b;S.urges.push({t:Date.now(),a,b,ok});startA=null;
-  if(ok)S.crav.won++;else S.crav.lost++;S.pops+=pops;pops=0;$('popN').textContent='';stopT();
+  $('surfEnd').hidden=true;if(ok)S.crav.won++;else S.crav.lost++;S.pops+=pops;pops=0;$('popN').textContent='';stopT();
   save(ok?(a>b?`Kibírtad! ${a}-ről ${b}-re csökkent. +15 XP 💪`:'Kibírtad! +15 XP 💪'):'Rendben. Írd be a naplóba is, az is számít.',ok)}
 $('won').onclick=()=>urgeDone(true);$('lost').onclick=()=>urgeDone(false);
 function spawn(){const a=$('arena');if(!a.offsetWidth)return;const b=document.createElement('button'),z=36+Math.random()*36;
@@ -761,8 +766,8 @@ const showIdea=()=>{const pool=[...Object.values(S.plans).map(p=>'A te B-terved:
 $('nextIdea').onclick=()=>{ii++;showIdea()};
 /* B-tervek */
 $('plans').innerHTML=TRIG.filter(t=>t!=='Egyéb').map((t,i)=>`<label class="l" for="pl${i}">${t}</label><input class="pin" id="pl${i}" data-p="${t}" placeholder="${PH[t]||''}">`).join('');
-const fillPlans=()=>document.querySelectorAll('#plans .pin').forEach(i=>i.value=S.plans[i.dataset.p]||'');fillPlans();
-$('savePlans').onclick=()=>{document.querySelectorAll('#plans .pin').forEach(i=>{const v=i.value.trim();if(v)S.plans[i.dataset.p]=v;else delete S.plans[i.dataset.p]});save('B-tervek elmentve 🛟')};
+const fillPlans=()=>{document.querySelectorAll('#plans .pin').forEach(i=>i.value=S.plans[i.dataset.p]||'');const n=Object.keys(S.plans).length;$('planCnt').textContent=n?`(${n} kész)`:'(még nincs)'};fillPlans();
+$('savePlans').onclick=()=>{document.querySelectorAll('#plans .pin').forEach(i=>{const v=i.value.trim();if(v)S.plans[i.dataset.p]=v;else delete S.plans[i.dataset.p]});fillPlans();$('planBox').open=false;save('B-tervek elmentve 🛟')};
 
 /* ---------- Statisztika ---------- */
 function sumRange(a,b){let u=0,c=0;for(let j=a;j<b;j++){const x=S.log[dk(ago(j))];if(x){u+=x.n;if(x.n===0)c++}}return{u,c}}
@@ -859,7 +864,7 @@ $('bkFile').onclick=exportFile;$('bkNow').onclick=exportFile;
 $('bkLoad').onclick=()=>$('bkInput').click();
 $('bkInput').onchange=async()=>{const f=$('bkInput').files[0];if(!f)return;const t=await f.text();$('bkInput').value='';
   try{const d=JSON.parse(t);if(!d||typeof d.log!=='object')throw 0}catch(e){toast('Ez a fájl nem Tisztább napok mentés.');return}
-  $('io').value=t;$('io').scrollIntoView({behavior:'smooth',block:'center'});toast('Betöltve. Nyomd meg kétszer az Importálás gombot.')};
+  $('io').closest('details').open=true;$('io').value=t;$('io').scrollIntoView({behavior:'smooth',block:'center'});toast('Betöltve. Nyomd meg kétszer az Importálás gombot.')};
 function paintBackup(C){const last=S.lastBackup;$('bkTxt').textContent=(last?'Utolsó mentés: '+new Date(last).toLocaleDateString('hu-HU',{month:'long',day:'numeric'})+'. ':'Még nem mentettél. ')+'A mentést elküldheted magadnak, vagy feltöltheted pl. Google Drive-ra, és új telefonon visszatöltheted.';
   $('bkTip').hidden=!(C.keys.length>=7&&(!last||Date.now()-last>14*864e5))}
 $('errCopy').onclick=async()=>{const t=localStorage.getItem('tn-err')||'[]';try{await navigator.clipboard.writeText(t);toast('Hibanapló kimásolva')}catch(e){$('io').value=t;toast('A hibanapló a szövegmezőbe került')}};
@@ -1113,6 +1118,9 @@ $('dClear').onclick=()=>{stopDraw();drawInit()};
 $('groom').onclick=ev=>{const b=ev.target.closest('[data-gr]');if(!b)return;const g=GAMES.find(x=>x[0]===b.dataset.gr);if(!g[3](calc())){toast(`🔒 ${g[2]}: ${g[4]} után nyílik meg.`);return}go('sovargas');document.querySelector(`#tools [data-tool="${g[0]}"]`).click()};
 function stopGames(){stopCatch();stopWhack();stopSimon();stopDraw()}
 
+/* Pötty fül alfülek */
+function psec(s){document.querySelectorAll('#pseg button').forEach(b=>b.classList.toggle('on',b.dataset.ps===s));document.querySelectorAll('[data-psec]').forEach(x=>x.hidden=x.dataset.psec!==s)}
+$('pseg').onclick=ev=>{const b=ev.target.closest('[data-ps]');if(b)psec(b.dataset.ps)};psec('pet');
 /* ---------- küldetés ---------- */
 $('questTxt').textContent=QUESTS[qIndex(today)];
 $('questBtn').onclick=()=>{if(S.quests[today])return;S.quests[today]=1;save('Küldetés teljesítve! +10 XP 🍓',true)};
