@@ -112,13 +112,16 @@ public class PottyWidget extends AppWidgetProvider {
         String lvl = d.optString("lvl", "");
 
         String status;
-        if (date.isEmpty()) status = "Nyisd meg egyszer az alkalmazást";
-        else if (clean) status = "Ma tiszta nap 🌱";
-        else if (n > 0) status = "Ma: " + n + " alkalom";
-        else status = "Ma még nincs beírva";
+        String lang = d.optString("lang", "hu");
+        boolean en = lang.equals("en"), nl = lang.equals("nl");
+        if (date.isEmpty()) status = en ? "Open the app once" : nl ? "Open de app één keer" : "Nyisd meg egyszer az alkalmazást";
+        else if (clean) status = en ? "Clean day today 🌱" : nl ? "Vandaag een schone dag 🌱" : "Ma tiszta nap 🌱";
+        else if (n > 0) status = en ? "Today: " + n + "×" : nl ? "Vandaag: " + n + "×" : "Ma: " + n + " alkalom";
+        else status = en ? "Nothing logged today" : nl ? "Vandaag nog niets ingevuld" : "Ma még nincs beírva";
 
         RemoteViews rv = new RemoteViews(ctx.getPackageName(), R.layout.widget_potty);
-        rv.setTextViewText(R.id.wStreak, "🔥 " + streak + " nap");
+        rv.setTextViewText(R.id.wStreak, "🔥 " + streak + (en ? " days" : nl ? " dagen" : " nap"));
+        rv.setTextViewText(R.id.wClean, en ? "🌱 Clean" : nl ? "🌱 Schoon" : "🌱 Tiszta");
         rv.setTextViewText(R.id.wStatus, status);
         rv.setTextViewText(R.id.wName, lvl.isEmpty() ? name : lvl);
         rv.setViewVisibility(R.id.wClean, (n > 0 || clean) ? View.GONE : View.VISIBLE);
