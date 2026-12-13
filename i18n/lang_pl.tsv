@@ -25,7 +25,6 @@ a keret felett	ponad limit
 📝 Jegyzet	📝 Notatka
 Koppints egy napra a beíráshoz vagy javításhoz.	Dotknij dnia, aby go zapisać lub edytować.
 tiszta nap a hónapban	czyste dni w tym miesiącu
-beírt nap	zapisane dni
 Hullámlovaglás	Surfowanie na fali
 A sóvárgás hullámként jön, és általában 10–20 perc alatt elmúlik.	Głód przychodzi jak fala i zwykle mija w ciągu 10–20 minut.
 Most mennyire erős?	Jak silny jest teraz?
@@ -112,7 +111,6 @@ Teljes leszokás	Rzucić całkowicie
 Fokozatos csökkentés	Stopniowe ograniczanie
 A heti keret hétről hétre csökken a kiindulástól a célig. A hirtelen leállásnál sokaknak könnyebb.	Twój tygodniowy limit maleje z tygodnia na tydzień – od punktu wyjścia do celu. Wielu osobom jest tak łatwiej niż przy nagłym odstawieniu.
 Hány hét alatt?	W ciągu ilu tygodni?
-4 hét	4 tygodnie
 6 hét	6 tygodni
 8 hét	8 tygodni
 12 hét	12 tygodni
@@ -181,7 +179,6 @@ Add meg a PIN-kódodat	Wpisz PIN
 Elfelejtettem	Nie pamiętam
 Beállítások	Ustawienia
 Pötty. Koppints rá!	Pötty. Dotknij go!
-Előző hónap	Poprzedni miesiąc
 Következő hónap	Następny miesiąc
 Sóvárgás erőssége 1-től 10-ig	Siła głodu od 1 do 10
 Gyűjtő játék	Gra w łapanie
@@ -1004,3 +1001,67 @@ A lényeid 3D nyomtatott figuraként is megrendelhetők. A mérföldkő-lények 
 Megnézem	Zobacz
 Mérföldkő-kiadás	Edycja milowa
 A kódod:	Twój kod:
+Még {0}	Jeszcze {0}
+Visszatekintő	Podsumowanie
+Animált összefoglaló a hónapodról vagy az egész utadról. Képként meg is oszthatod, ha szeretnéd.	Animowane podsumowanie twojego miesiąca albo całej drogi. Jeśli chcesz, możesz udostępnić je jako obraz.
+Animált összefoglaló a hónapodról, képként meg is oszthatod.	Animowane podsumowanie miesiąca, które możesz udostępnić jako obraz.
+Ez a hónap	Ten miesiąc
+Előző hónap	Poprzedni miesiąc
+Az egész utam	Cała moja droga
+{0} – visszatekintő	{0} – podsumowanie
+Az eddigi utad	Twoja dotychczasowa droga
+{0} napot naplóztál. Nézzük, mi történt!	Zapisane dni: {0}. Zobaczmy, co się działo!
+Koppints a jobb oldalra a továbblépéshez, tartsd lenyomva a megállításhoz.	Dotknij prawej strony, aby przejść dalej, przytrzymaj, aby zatrzymać.
+tiszta nap	czyste dni
+A leghosszabb sorozatod: {0} nap	Twoja najdłuższa seria: {0} {p0|dzień|dni|dni}
+kevesebb, mint az induláskor	mniej niż na starcie
+Heti átlag: {0}, induláskor: {1}	Średnio na tydzień: {0}, na starcie: {1}
+heti átlag	średnio na tydzień
+Az őszinte napló már önmagában fejlődés.	Szczere zapisywanie to już postęp.
+legyőzött sóvárgás-hullám	pokonane fale głodu
+Minden legyőzött hullám erősebbé tesz.	Każda pokonana fala dodaje ci sił.
+maradt a zsebedben	zostało w kieszeni
+Ez a célod {0}%-a: {1}	To {0}% twojego celu: {1}
+Ez a célod {0}%-a.	To {0}% twojego celu.
+Mintázatok	Wzorce
+A legnehezebb nap: {0}	Najtrudniejszy dzień: {0}
+Leggyakoribb kiváltó ok: {0}	Najczęstszy wyzwalacz: {0}
+Erre érdemes B-tervet írni a Sóvárgás fülön.	Warto mieć na to plan B w zakładce Głód.
+{0}: {1}. szint	{0}: poziom {1}
+{0} lecke	{0} {p0|lekcja|lekcje|lekcji}
+{0} küldetés	{0} {p0|zadanie|zadania|zadań}
+Ennyit fejlődtetek együtt.	Tyle razem urośliście.
+Nem kell tökéletesnek lenned.	Perfekcja nie jest potrzebna.
+Ami számít: itt vagy, és figyelsz magadra. Ez a te utad.	Liczy się to, że tu jesteś i dbasz o siebie. To twoja droga.
+Megosztom képként	Udostępnij jako obraz
+A kép csak ezeket a számokat mutatja. Te döntöd el, kinek küldöd.	Obraz pokazuje tylko te liczby. Ty decydujesz, komu go wyślesz.
+Bezárás	Zamknij
+Ehhez még kevés a beírt nap.	Za mało zapisanych dni, żeby to pokazać.
+A megosztás nem sikerült.	Nie udało się udostępnić.
+Elkészült a visszatekintőd: {0}	Twoje podsumowanie jest gotowe: {0}
+leghosszabb sorozat (nap)	najdłuższa seria (dni)
+legyőzött hullám	pokonane fale
+lecke kész	ukończone lekcje
+küldetés kész	wykonane zadania
+beírt nap	zapisane dni
+Új mérföldkő a testedben	Nowy kamień milowy dla twojego ciała
+Mi változik a testedben?	Co się zmienia w twoim ciele?
+Az utolsó alkalom óta: {0}	Od ostatniego razu: {0}
+Ha újra előfordul, az idővonal újraindul, de amit közben megtanultál, az megmarad.	Jeśli to się powtórzy, oś czasu zacznie się od nowa, ale to, czego się nauczysz, zostaje.
+Honnan tudjuk?	Skąd to wiemy?
+Átlagos tapasztalatok kutatásokból. Mindenkinél másképp alakul, és ez nem orvosi tanács.	Typowe wyniki badań. U każdego wygląda to inaczej i nie jest to porada medyczna.
+1–2 nap	1–2 dni
+Elkezdődhetnek az elvonási tünetek: ingerlékenység, alvászavar, kevesebb étvágy. Ez normális, a tested most áll át.	Mogą pojawić się objawy odstawienia: drażliwość, kłopoty ze snem, mniejszy apetyt. To normalne, twój organizm się przestawia.
+2 nap	2 dni
+Egy vizsgálatban az agy kannabinoid-receptorai már 2 nap után elkezdtek visszaállni.	W jednym badaniu receptory kannabinoidowe w mózgu zaczęły się regenerować już po 2 dniach.
+2–6 nap	2–6 dni
+A tünetek általában ekkor a legerősebbek, utána enyhülnek. Ha most nehéz, az ennek a jele, nem a kudarcé.	Objawy są zwykle wtedy najsilniejsze, a potem słabną. Jeśli teraz jest ciężko, to właśnie dlatego, a nie przez porażkę.
+1 hét	1 tydzień
+A legtöbben ekkorra már jobban érzik magukat.	Większość osób czuje się już wtedy lepiej.
+2 hét	2 tygodnie
+A tünetek többsége elmúlik. Az alvás rendeződik a legtovább.	Większość objawów mija. Najdłużej trwa powrót do normalnego snu.
+3 hét	3 tygodnie
+Sok és rendszeres használat után egyes tünetek, főleg az alvászavar, eddig is eltarthatnak.	Po intensywnym, regularnym używaniu niektóre objawy, zwłaszcza kłopoty ze snem, mogą trwać aż tak długo.
+4 hét	4 tygodnie
+Napi használóknál 4 hét után az agy kannabinoid-receptorainak száma visszaállt a normálisra.	U osób używających codziennie liczba receptorów kannabinoidowych w mózgu wróciła do normy po 4 tygodniach.
+Budney és mtsai. (2003); Connor és mtsai. (2022, Addiction); D’Souza és mtsai. (2016); Hirvonen és mtsai. (2012, Molecular Psychiatry).	Budney et al. (2003); Connor et al. (2022, Addiction); D’Souza et al. (2016); Hirvonen et al. (2012, Molecular Psychiatry).

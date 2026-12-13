@@ -1,0 +1,100 @@
+{
+ "hu": {
+  "sos": [
+   "SOS",
+   "SOS – sóvárgás"
+  ],
+  "plus": [
+   "+1 joint",
+   "+1 joint"
+  ],
+  "clean": [
+   "Tiszta nap",
+   "Ma tiszta nap"
+  ]
+ },
+ "en": {
+  "sos": [
+   "SOS",
+   "SOS – craving"
+  ],
+  "plus": [
+   "+1 joint",
+   "+1 joint"
+  ],
+  "clean": [
+   "Clean day",
+   "Clean day today"
+  ]
+ },
+ "nl": {
+  "sos": [
+   "SOS",
+   "SOS – trek"
+  ],
+  "plus": [
+   "+1 joint",
+   "+1 joint"
+  ],
+  "clean": [
+   "Schone dag",
+   "Vandaag schoon"
+  ]
+ },
+ "de": {
+  "sos": [
+   "SOS",
+   "SOS – Verlangen"
+  ],
+  "plus": [
+   "+1 joint",
+   "+1 joint"
+  ],
+  "clean": [
+   "Freier Tag",
+   "Heute freier Tag"
+  ]
+ },
+ "es": {
+  "sos": [
+   "SOS",
+   "SOS – ganas"
+  ],
+  "plus": [
+   "+1 joint",
+   "+1 joint"
+  ],
+  "clean": [
+   "Día limpio",
+   "Hoy, día limpio"
+  ]
+ },
+ "fr": {
+  "sos": [
+   "SOS",
+   "SOS – envie"
+  ],
+  "plus": [
+   "+1 joint",
+   "+1 joint"
+  ],
+  "clean": [
+   "Jour sans",
+   "Jour sans aujourd’hui"
+  ]
+ },
+ "pl": {
+  "sos": [
+   "SOS",
+   "SOS – głód"
+  ],
+  "plus": [
+   "+1 joint",
+   "+1 joint"
+  ],
+  "clean": [
+   "Czysty dzień",
+   "Dziś czysty dzień"
+  ]
+ }
+}
