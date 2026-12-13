@@ -618,7 +618,7 @@ A leggyakoribb kiváltó ok a héten: {0}. A B-terved rá: {1}	Najczęstszy wyzw
 A leggyakoribb kiváltó ok a héten: {0}. Írj rá egy ha–akkor tervet a Sóvárgás fülön!	Najczęstszy wyzwalacz w tym tygodniu: {0}. Napisz na to plan „jeśli–to” na karcie Głód!
 Jövő heti tipp: folytasd a programot, a következő lecke: {0}.	Rada na przyszły tydzień: kontynuuj program, następna lekcja to: {0}.
 Jövő heti tipp: nézd át az eszköztáradat a Program fülön.	Rada na przyszły tydzień: przejrzyj swój zestaw narzędzi na karcie Program.
-A widgetről beírva: {0} bejegyzés ✓	Zapisane z widżetu: {0} wpis(ów) ✓
+A widgetről beírva: {0} bejegyzés ✓	Zapisane z widżetu: {0} {p0|wpis|wpisy|wpisów} ✓
 3 tiszta nap	3 czyste dni
 3 legyőzött hullám	3 pokonane fale
 3 program-lecke	3 lekcje programu
@@ -688,7 +688,7 @@ Gondos gazdi	Troskliwy opiekun
 10 etetés	10 karmień
 Játékos	Gracz
 10 lejátszott játék	10 rozegranych gier
-Eddig {0} hullámot vészeltél át, {1} alkalommal nem sikerült.	Do tej pory pokonane fale: {0}, a {1} raz(y) się nie udało.
+Eddig {0} hullámot vészeltél át, {1} alkalommal nem sikerült.	Do tej pory pokonane fale: {0}, a {1} {p1|raz|razy|razy} się nie udało.
 Állítsd be az erősséget, és indítsd az órát.	Ustaw siłę i włącz minutnik.
 Nyelv	Język
 Mit mutatnak az adataid?	Co pokazują Twoje dane?
@@ -937,8 +937,8 @@ Ez önsegítő alkalmazás, nem orvosi eszköz. Ha erős elvonási tüneteid van
 Nyiss meg egy 3D-modellt, és dolgozz rajta 10 percet.	Otwórz model 3D i popracuj nad nim 10 minut.
 Pötyi-bébi	Mały Pötty
 Pötty-pötty! (ez örömöt jelent)	Pötty-pötty! (to znaczy radość)
-Ma eddig: {0} alkalom.	Dziś do tej pory: {0} raz(y).
-Ma eddig: {0} alkalom. Napi keret: {1}.	Dziś do tej pory: {0} raz(y). Dzienny limit: {1}.
+Ma eddig: {0} alkalom.	Dziś do tej pory: {0} {p0|raz|razy|razy}.
+Ma eddig: {0} alkalom. Napi keret: {1}.	Dziś do tej pory: {0} {p0|raz|razy|razy}. Dzienny limit: {1}.
 Válaszd ki, tiszta nap volt-e, vagy használtál.	Wybierz, czy to był czysty dzień, czy było użycie.
 Még nincs adat. A +1 joint gombbal beírt alkalmak idejét itt látod majd.	Brak danych. Pojawią się tu razy zapisane przyciskiem +1.
 Tiszta napokon átlagosan {0}, használós napokon {1} a hangulatod (1–5 skálán).	Twój nastrój to średnio {0} w czyste dni i {1} w dni z użyciem (skala 1–5).
@@ -973,7 +973,7 @@ Cél: legfeljebb heti {0} alkalom.	Cel: najwyżej {0} razy w tygodniu.
 Átlagos szünet az alkalmak között: {0}	Średni odstęp między razami: {0}
 A legtöbbször {0}:00 és {1}:00 között szívsz.	Najczęściej palisz między {0}:00 a {1}:00.
 pl. a megszokott alkalom helyett egy pohár víz és pár perc séta	np. zamiast tego co zwykle szklanka wody i krótki spacer
-{0} alkalom	{0} raz(y)
+{0} alkalom	{0} {p0|raz|razy|razy}
 Ország	Kraj
 Más ország	Inny kraj
 Háziorvos:	Lekarz rodzinny:

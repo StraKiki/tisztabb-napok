@@ -405,8 +405,8 @@ cél: {0}	objetivo: {0}
 most	ahora
 −{0} h	−{0} s
 Ha a Sóvárgás fülön lemérsz egy hullámot, itt látod majd, mennyit csillapodik.	Mide una ola en la pestaña Ganas y aquí verás cuánto se calma.
-{0} hullámból {1}-at vészeltél át. Átlagosan {2}-es erősségről {3}-re csillapodott.	Superaste {1} de {0} olas. De media bajaron de {2} a {3}.
-{0} hullámot mértél eddig. Legközelebb próbáld végig a 10 percet!	Hasta ahora has medido {0} olas. ¡La próxima vez intenta aguantar los 10 minutos completos!
+{0} hullámból {1}-at vészeltél át. Átlagosan {2}-es erősségről {3}-re csillapodott.	Superaste {1} de {0} {p0|ola|olas}. De media bajaron de {2} a {3}.
+{0} hullámot mértél eddig. Legközelebb próbáld végig a 10 percet!	Hasta ahora has medido {0} {p0|ola|olas}. ¡La próxima vez intenta aguantar los 10 minutos completos!
 Kezdetben	Al principio
 A végén	Al final
 A hét legnehezebb napja eddig: {0}. Arra a napra tervezz előre programot.	Tu día de la semana más difícil hasta ahora: {0}. Planea algo con antelación para ese día.
@@ -421,7 +421,7 @@ Eddig kb. €{0} maradt a zsebedben. Adj meg egy célt, és figyeld, ahogy telik
 €{0} / €{1}. Megvan! Jutalmazd meg magad. 🎉	{0} € / {1} €. ¡Lo conseguiste! Date el gusto. 🎉
 Spórolási cél elmentve 💶	Objetivo de ahorro guardado 💶
 Pötty új színt kapott! ✨	¡Pötty tiene un color nuevo! ✨
-{0} bontatlan doboz	{0} caja(s) sin abrir
+{0} bontatlan doboz	{0} {p0|caja|cajas} sin abrir
 A dobozban: {0} {1}! Pötty már viseli is.	En la caja: ¡{0} {1}! Pötty ya lo lleva puesto.
 Minden kiegészítőd megvan! Pötty nagyon büszke rád. 🎉	¡Has reunido todos los accesorios! Pötty está muy orgulloso de ti. 🎉
 Doboz kibontva! 🎁	¡Caja abierta! 🎁
@@ -618,7 +618,7 @@ A leggyakoribb kiváltó ok a héten: {0}. A B-terved rá: {1}	Desencadenante m�
 A leggyakoribb kiváltó ok a héten: {0}. Írj rá egy ha–akkor tervet a Sóvárgás fülön!	Desencadenante más habitual esta semana: {0}. ¡Escribe un plan «si… entonces» para eso en la pestaña Ganas!
 Jövő heti tipp: folytasd a programot, a következő lecke: {0}.	Consejo para la semana que viene: sigue con el programa; la próxima lección es: {0}.
 Jövő heti tipp: nézd át az eszköztáradat a Program fülön.	Consejo para la semana que viene: repasa tu caja de herramientas en la pestaña Programa.
-A widgetről beírva: {0} bejegyzés ✓	Registrado desde el widget: {0} entrada(s) ✓
+A widgetről beírva: {0} bejegyzés ✓	Registrado desde el widget: {0} {p0|entrada|entradas} ✓
 3 tiszta nap	3 días limpios
 3 legyőzött hullám	3 olas superadas
 3 program-lecke	3 lecciones del programa
@@ -688,7 +688,7 @@ Gondos gazdi	Dueño atento
 10 etetés	10 comidas
 Játékos	Jugador
 10 lejátszott játék	10 partidas jugadas
-Eddig {0} hullámot vészeltél át, {1} alkalommal nem sikerült.	Hasta ahora has superado {0} olas, y {1} vez/veces no funcionó.
+Eddig {0} hullámot vészeltél át, {1} alkalommal nem sikerült.	Hasta ahora has superado {0} {p0|ola|olas}, y {1} {p1|vez|veces} no funcionó.
 Állítsd be az erősséget, és indítsd az órát.	Ajusta la fuerza e inicia el temporizador.
 Nyelv	Idioma
 Mit mutatnak az adataid?	¿Qué muestran tus datos?
@@ -937,8 +937,8 @@ Ez önsegítő alkalmazás, nem orvosi eszköz. Ha erős elvonási tüneteid van
 Nyiss meg egy 3D-modellt, és dolgozz rajta 10 percet.	Abre un modelo 3D y trabaja en él 10 minutos.
 Pötyi-bébi	Bebé Pötty
 Pötty-pötty! (ez örömöt jelent)	¡Pötty-pötty! (eso significa alegría)
-Ma eddig: {0} alkalom.	Hoy, hasta ahora: {0} vez/veces.
-Ma eddig: {0} alkalom. Napi keret: {1}.	Hoy, hasta ahora: {0} vez/veces. Límite diario: {1}.
+Ma eddig: {0} alkalom.	Hoy, hasta ahora: {0} {p0|vez|veces}.
+Ma eddig: {0} alkalom. Napi keret: {1}.	Hoy, hasta ahora: {0} {p0|vez|veces}. Límite diario: {1}.
 Válaszd ki, tiszta nap volt-e, vagy használtál.	Elige si fue un día limpio o si consumiste.
 Még nincs adat. A +1 joint gombbal beírt alkalmak idejét itt látod majd.	Aún no hay datos. Las veces que registres con el botón +1 aparecerán aquí.
 Tiszta napokon átlagosan {0}, használós napokon {1} a hangulatod (1–5 skálán).	Tu ánimo medio es de {0} en los días limpios y de {1} en los días de consumo (escala 1–5).
@@ -973,7 +973,7 @@ Cél: legfeljebb heti {0} alkalom.	Objetivo: como máximo {0} veces por semana.
 Átlagos szünet az alkalmak között: {0}	Intervalo medio entre veces: {0}
 A legtöbbször {0}:00 és {1}:00 között szívsz.	Fumas con más frecuencia entre las {0}:00 y las {1}:00.
 pl. a megszokott alkalom helyett egy pohár víz és pár perc séta	p. ej., en lugar del de siempre, un vaso de agua y un paseo corto
-{0} alkalom	{0} vez/veces
+{0} alkalom	{0} {p0|vez|veces}
 Ország	País
 Más ország	Otro país
 Háziorvos:	Médico de cabecera:

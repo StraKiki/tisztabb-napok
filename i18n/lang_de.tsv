@@ -405,8 +405,8 @@ cél: {0}	Ziel: {0}
 most	jetzt
 −{0} h	−{0} W
 Ha a Sóvárgás fülön lemérsz egy hullámot, itt látod majd, mennyit csillapodik.	Miss im Tab „Verlangen“ eine Welle, dann siehst du hier, wie stark sie abklingt.
-{0} hullámból {1}-at vészeltél át. Átlagosan {2}-es erősségről {3}-re csillapodott.	Du hast {1} von {0} Wellen überstanden. Im Schnitt sanken sie von {2} auf {3}.
-{0} hullámot mértél eddig. Legközelebb próbáld végig a 10 percet!	Du hast bisher {0} Wellen gemessen. Versuch beim nächsten Mal, die vollen 10 Minuten durchzuhalten!
+{0} hullámból {1}-at vészeltél át. Átlagosan {2}-es erősségről {3}-re csillapodott.	Du hast {1} von {0} {p0|Welle|Wellen} überstanden. Im Schnitt sanken sie von {2} auf {3}.
+{0} hullámot mértél eddig. Legközelebb próbáld végig a 10 percet!	Du hast bisher {0} {p0|Welle|Wellen} gemessen. Versuch beim nächsten Mal, die vollen 10 Minuten durchzuhalten!
 Kezdetben	Am Anfang
 A végén	Am Ende
 A hét legnehezebb napja eddig: {0}. Arra a napra tervezz előre programot.	Dein bisher schwierigster Wochentag: {0}. Plane für diesen Tag etwas im Voraus.
@@ -421,7 +421,7 @@ Eddig kb. €{0} maradt a zsebedben. Adj meg egy célt, és figyeld, ahogy telik
 €{0} / €{1}. Megvan! Jutalmazd meg magad. 🎉	{0} € / {1} €. Geschafft! Gönn es dir. 🎉
 Spórolási cél elmentve 💶	Sparziel gespeichert 💶
 Pötty új színt kapott! ✨	Pötty hat eine neue Farbe! ✨
-{0} bontatlan doboz	{0} ungeöffnete Box(en)
+{0} bontatlan doboz	{0} {p0|ungeöffnete Box|ungeöffnete Boxen}
 A dobozban: {0} {1}! Pötty már viseli is.	In der Box: {0} {1}! Pötty trägt es schon.
 Minden kiegészítőd megvan! Pötty nagyon büszke rád. 🎉	Du hast alle Accessoires gesammelt! Pötty ist richtig stolz auf dich. 🎉
 Doboz kibontva! 🎁	Box geöffnet! 🎁
@@ -618,7 +618,7 @@ A leggyakoribb kiváltó ok a héten: {0}. A B-terved rá: {1}	Häufigster Ausl�
 A leggyakoribb kiváltó ok a héten: {0}. Írj rá egy ha–akkor tervet a Sóvárgás fülön!	Häufigster Auslöser diese Woche: {0}. Schreib im Tab „Verlangen“ einen Wenn-dann-Plan dafür!
 Jövő heti tipp: folytasd a programot, a következő lecke: {0}.	Tipp für nächste Woche: Mach mit dem Programm weiter, die nächste Lektion ist: {0}.
 Jövő heti tipp: nézd át az eszköztáradat a Program fülön.	Tipp für nächste Woche: Schau dir deinen Werkzeugkasten im Tab „Programm“ an.
-A widgetről beírva: {0} bejegyzés ✓	Über das Widget eingetragen: {0} Eintrag/Einträge ✓
+A widgetről beírva: {0} bejegyzés ✓	Über das Widget eingetragen: {0} {p0|Eintrag|Einträge} ✓
 3 tiszta nap	3 freie Tage
 3 legyőzött hullám	3 überstandene Wellen
 3 program-lecke	3 Programmlektionen
@@ -688,7 +688,7 @@ Gondos gazdi	Fürsorglicher Besitzer
 10 etetés	10 Fütterungen
 Játékos	Spieler
 10 lejátszott játék	10 Spiele gespielt
-Eddig {0} hullámot vészeltél át, {1} alkalommal nem sikerült.	Bisher hast du {0} Wellen überstanden, und {1} Mal hat es nicht geklappt.
+Eddig {0} hullámot vészeltél át, {1} alkalommal nem sikerült.	Bisher hast du {0} {p0|Welle|Wellen} überstanden, und {1} Mal hat es nicht geklappt.
 Állítsd be az erősséget, és indítsd az órát.	Stell die Stärke ein und starte den Timer.
 Nyelv	Sprache
 Mit mutatnak az adataid?	Was zeigen deine Daten?

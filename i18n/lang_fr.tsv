@@ -406,7 +406,7 @@ most	act.
 −{0} h	−{0} s
 Ha a Sóvárgás fülön lemérsz egy hullámot, itt látod majd, mennyit csillapodik.	Mesure une vague dans l’onglet Envies et tu verras ici à quel point elle retombe.
 {0} hullámból {1}-at vészeltél át. Átlagosan {2}-es erősségről {3}-re csillapodott.	Tu as surmonté {1} vagues sur {0}. En moyenne, elles sont passées de {2} à {3}.
-{0} hullámot mértél eddig. Legközelebb próbáld végig a 10 percet!	Tu as mesuré {0} vagues jusqu’ici. La prochaine fois, essaie de tenir les 10 minutes complètes !
+{0} hullámot mértél eddig. Legközelebb próbáld végig a 10 percet!	Tu as mesuré {0} {p0|vague|vagues} jusqu’ici. La prochaine fois, essaie de tenir les 10 minutes complètes !
 Kezdetben	Au début
 A végén	À la fin
 A hét legnehezebb napja eddig: {0}. Arra a napra tervezz előre programot.	Ton jour le plus difficile de la semaine jusqu’ici : {0}. Prévois quelque chose à l’avance pour ce jour-là.
@@ -421,7 +421,7 @@ Eddig kb. €{0} maradt a zsebedben. Adj meg egy célt, és figyeld, ahogy telik
 €{0} / €{1}. Megvan! Jutalmazd meg magad. 🎉	{0} € / {1} €. Tu as réussi ! Fais-toi plaisir. 🎉
 Spórolási cél elmentve 💶	Objectif d’épargne enregistré 💶
 Pötty új színt kapott! ✨	Pötty a une nouvelle couleur ! ✨
-{0} bontatlan doboz	{0} boîte(s) non ouverte(s)
+{0} bontatlan doboz	{0} {p0|boîte non ouverte|boîtes non ouvertes}
 A dobozban: {0} {1}! Pötty már viseli is.	Dans la boîte : {0} {1} ! Pötty le porte déjà.
 Minden kiegészítőd megvan! Pötty nagyon büszke rád. 🎉	Tu as réuni tous les accessoires ! Pötty est vraiment fier de toi. 🎉
 Doboz kibontva! 🎁	Boîte ouverte ! 🎁
@@ -618,7 +618,7 @@ A leggyakoribb kiváltó ok a héten: {0}. A B-terved rá: {1}	Déclencheur le p
 A leggyakoribb kiváltó ok a héten: {0}. Írj rá egy ha–akkor tervet a Sóvárgás fülön!	Déclencheur le plus fréquent cette semaine : {0}. Écris un plan « si… alors » pour ça dans l’onglet Envies !
 Jövő heti tipp: folytasd a programot, a következő lecke: {0}.	Conseil pour la semaine prochaine : continue le programme, la prochaine leçon est : {0}.
 Jövő heti tipp: nézd át az eszköztáradat a Program fülön.	Conseil pour la semaine prochaine : relis ta boîte à outils dans l’onglet Programme.
-A widgetről beírva: {0} bejegyzés ✓	Noté depuis le widget : {0} entrée(s) ✓
+A widgetről beírva: {0} bejegyzés ✓	Noté depuis le widget : {0} {p0|entrée|entrées} ✓
 3 tiszta nap	3 jours sans
 3 legyőzött hullám	3 vagues surmontées
 3 program-lecke	3 leçons du programme
@@ -688,7 +688,7 @@ Gondos gazdi	Maître attentionné
 10 etetés	10 repas
 Játékos	Joueur
 10 lejátszott játék	10 parties jouées
-Eddig {0} hullámot vészeltél át, {1} alkalommal nem sikerült.	Jusqu’ici, tu as surmonté {0} vagues, et {1} fois ça n’a pas marché.
+Eddig {0} hullámot vészeltél át, {1} alkalommal nem sikerült.	Jusqu’ici, tu as surmonté {0} {p0|vague|vagues}, et {1} fois ça n’a pas marché.
 Állítsd be az erősséget, és indítsd az órát.	Règle l’intensité et lance le minuteur.
 Nyelv	Langue
 Mit mutatnak az adataid?	Que montrent tes données ?
