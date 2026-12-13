@@ -1,6 +1,6 @@
 {
   "appId": "app.tisztabbnapok",
-  "appName": "Tisztább napok",
+  "appName": "Clearer Days",
   "webDir": "www",
   "plugins": {
     "LocalNotifications": {
